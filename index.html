@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>smds.com | আধুনিক বিজনেস, স্কুল ও POS সফটওয়্যার সলিউশন</title>
-    <meta name="description" content="মুদি দোকান POS সফটওয়্যার, স্কুল ম্যানেজমেন্ট সফটওয়্যার এবং কাস্টম বিজনেস সফটওয়্যার ডেভেলপমেন্ট কোম্পানি - smds.com">
+    <title>সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায় | আধুনিক বিজনেস, স্কুল ও POS সফটওয়্যার</title>
+    <meta name="description" content="মুদি দোকান POS সফটওয়্যার, স্কুল ম্যানেজমেন্ট সফটওয়্যার এবং কাস্টম বিজনেস সফটওয়্যার ডেভেলপমেন্ট">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Hind Siliguri -->
+    <!-- Google Fonts: Baloo Da 2 (Stylish Display Bangla Font) & Hind Siliguri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -21,77 +21,92 @@
         body {
             font-family: 'Hind Siliguri', sans-serif;
         }
+        .brand-display-font {
+            font-family: 'Baloo Da 2', 'Hind Siliguri', sans-serif;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-    <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <!-- Light Colorful Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-gradient-to-r from-sky-100 via-indigo-50 to-purple-100 backdrop-blur-md border-b border-indigo-200/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Company Logo -->
-                <a href="https://sabuj-ds.pages.dev" class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md shadow-indigo-200">
-                        <i class="fa-solid fa-code"></i>
+            <div class="flex justify-between items-center py-3.5">
+                
+                <!-- Left Highlighted Slogan (Replaces smds.com) -->
+                <a href="https://sabuj-ds.pages.dev" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md shadow-indigo-200 shrink-0 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-laptop-code"></i>
                     </div>
                     <div>
-                        <span class="text-2xl font-bold text-slate-900 tracking-tight">smds<span class="text-indigo-600">.com</span></span>
-                        <p class="text-[11px] text-slate-500 -mt-1">সফটওয়্যার ডেভেলপমেন্ট কোম্পানি</p>
+                        <span class="brand-display-font text-xl sm:text-2xl lg:text-[26px] font-extrabold bg-gradient-to-r from-indigo-700 via-purple-600 to-rose-600 bg-clip-text text-transparent leading-tight block">
+                            সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায়
+                        </span>
                     </div>
                 </a>
 
                 <!-- Desktop Menu -->
-                <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600">
-                    <a href="#home" class="hover:text-indigo-600 transition">হোম</a>
-                    <a href="#products" class="hover:text-indigo-600 transition">আমাদের সফটওয়্যার</a>
-                    <a href="#why-us" class="hover:text-indigo-600 transition">কেন আমরাই সেরা</a>
-                    <a href="#contact" class="hover:text-indigo-600 transition">যোগাযোগ</a>
+                <nav class="hidden lg:flex items-center gap-7 font-semibold text-slate-700">
+                    <a href="#home" class="hover:text-indigo-700 transition">হোম</a>
+                    <a href="#products" class="hover:text-purple-700 transition">আমাদের সফটওয়্যার</a>
+                    <a href="#why-us" class="hover:text-pink-600 transition">কেন আমরাই সেরা</a>
+                    <a href="#contact" class="hover:text-indigo-700 transition">যোগাযোগ</a>
                 </nav>
 
                 <!-- CTA Button -->
                 <div class="hidden md:flex items-center gap-3">
-                    <button onclick="openDemoModal('সাধারণ ডেমো রিকোয়েস্ট')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg font-semibold transition shadow-sm cursor-pointer">
+                    <button onclick="openDemoModal('সাধারণ ডেমো রিকোয়েস্ট')" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-5 py-2.5 rounded-xl font-semibold transition shadow-md shadow-indigo-200 cursor-pointer">
                         ফ্রি ডেমো দেখুন
                     </button>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="md:hidden text-slate-700 text-2xl focus:outline-none">
+                <button id="mobile-menu-btn" class="lg:hidden text-indigo-800 text-2xl focus:outline-none">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-3">
-            <a href="#home" class="block py-2 text-slate-700 font-medium hover:text-indigo-600">হোম</a>
-            <a href="#products" class="block py-2 text-slate-700 font-medium hover:text-indigo-600">আমাদের সফটওয়্যার</a>
-            <a href="#why-us" class="block py-2 text-slate-700 font-medium hover:text-indigo-600">কেন আমরাই সেরা</a>
-            <a href="#contact" class="block py-2 text-slate-700 font-medium hover:text-indigo-600">যোগাযোগ</a>
-            <button onclick="openDemoModal('সাধারণ ডেমো রিকোয়েস্ট')" class="w-full bg-indigo-600 text-white py-2.5 rounded-lg font-semibold">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 border-b border-indigo-100 px-4 pt-2 pb-5 space-y-3">
+            <a href="#home" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">হোম</a>
+            <a href="#products" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">আমাদের সফটওয়্যার</a>
+            <a href="#why-us" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">কেন আমরাই সেরা</a>
+            <a href="#contact" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">যোগাযোগ</a>
+            <button onclick="openDemoModal('সাধারণ ডেমো রিকোয়েস্ট')" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-2.5 rounded-xl font-semibold">
                 ফ্রি ডেমো দেখুন
             </button>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white py-20 lg:py-28">
+    <!-- Colorful Modern Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 text-white py-20 lg:py-28">
+        <!-- Decorative Background Glow -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="max-w-3xl mx-auto text-center">
-                <span class="inline-block py-1 px-3.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-sm font-medium mb-6">
-                    🚀 smds.com — আধুনিক ব্যবসার নির্ভরযোগ্য প্রযুক্তি পার্টনার
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="inline-block py-1.5 px-4 rounded-full bg-white/10 border border-purple-300/30 text-amber-300 text-sm font-semibold mb-6 shadow-sm">
+                    ✨ আধুনিক ব্যবসার নির্ভরযোগ্য প্রযুক্তি পার্টনার
                 </span>
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                    আধুনিক প্রযুক্তিতে আপনার ব্যবসাকে করুন আরও <span class="text-indigo-400">গতিশীল ও লাভজনক</span>
+                
+                <h1 class="brand-display-font text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                    আধুনিক প্রযুক্তিতে আপনার ব্যবসাকে করুন আরও 
+                    <span class="bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">
+                        গতিশীল ও লাভজনক
+                    </span>
                 </h1>
-                <p class="text-lg sm:text-xl text-slate-300 mb-10 leading-relaxed">
-                    আমরা তৈরি করি নির্ভরযোগ্য ও ব্যবহারবান্ধব মুদি দোকান POS সফটওয়্যার, স্কুল ম্যানেজমেন্ট সিস্টেম এবং আপনার প্রতিষ্ঠানের উপযোগী কাস্টম সফটওয়্যার সলিউশন।
+                
+                <p class="text-lg sm:text-xl text-indigo-100 mb-10 leading-relaxed max-w-3xl mx-auto">
+                    আমরা তৈরি করি নির্ভরযোগ্য ও ব্যবহারবান্ধব <span class="text-emerald-300 font-semibold">মুদি দোকান POS সফটওয়্যার</span>, <span class="text-sky-300 font-semibold">স্কুল ম্যানেজমেন্ট সিস্টেম</span> এবং আপনার প্রতিষ্ঠানের উপযোগী <span class="text-amber-300 font-semibold">কাস্টম সফটওয়্যার সলিউশন</span>।
                 </p>
+                
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#products" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-xl font-semibold text-lg transition shadow-lg shadow-indigo-600/30">
+                    <a href="#products" class="w-full sm:w-auto bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white px-8 py-3.5 rounded-xl font-bold text-lg transition shadow-lg shadow-purple-700/40">
                         সফটওয়্যারগুলো দেখুন
                     </a>
-                    <a href="https://wa.me/8801404660817" target="_blank" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-3.5 rounded-xl font-semibold text-lg transition flex items-center justify-center gap-2">
+                    <a href="https://wa.me/8801404660817" target="_blank" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-700/30">
                         <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp-এ কথা বলুন
                     </a>
                 </div>
@@ -102,24 +117,26 @@
     <!-- Products / Software Showcase Section -->
     <section id="products" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">আমাদের জনপ্রিয় সফটওয়্যার সলিউশনসমূহ</h2>
+            <h2 class="brand-display-font text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent mb-4">
+                আমাদের জনপ্রিয় সফটওয়্যার সলিউশনসমূহ
+            </h2>
             <p class="text-lg text-slate-600">আপনার প্রতিষ্ঠানের দৈনন্দিন হিসাব-নিকাশ ও ব্যবস্থাপনাকে সহজ করতে বেছে নিন সেরা সফটওয়্যারটি।</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
             <!-- Product 1: Grocery Shop POS -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
-                <div class="bg-emerald-600 p-6 text-white">
+            <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white">
                     <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-store"></i>
                     </div>
-                    <span class="text-xs uppercase tracking-wider bg-emerald-800/60 px-2.5 py-1 rounded-md font-semibold">রিটেইল ও সুপারশপ</span>
-                    <h3 class="text-2xl font-bold mt-2">মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার</h3>
+                    <span class="text-xs uppercase tracking-wider bg-emerald-900/40 px-2.5 py-1 rounded-md font-semibold">রিটেইল ও সুপারশপ</span>
+                    <h3 class="brand-display-font text-2xl font-bold mt-2">মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার</h3>
                 </div>
                 
                 <div class="p-6 flex-1 flex flex-col">
-                    <p class="font-semibold text-emerald-700 mb-2">
+                    <p class="font-bold text-emerald-700 mb-2">
                         "হিসাবের খাতা বাদ দিন, স্মার্ট POS সফটওয়্যারে আপনার দোকান চালান নির্ভুলভাবে!"
                     </p>
                     <p class="text-slate-600 text-sm mb-6 leading-relaxed">
@@ -162,17 +179,17 @@
             </div>
 
             <!-- Product 2: School Management Software -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
-                <div class="bg-indigo-600 p-6 text-white">
+            <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-white">
                     <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-graduation-cap"></i>
                     </div>
-                    <span class="text-xs uppercase tracking-wider bg-indigo-800/60 px-2.5 py-1 rounded-md font-semibold">শিক্ষা প্রতিষ্ঠান</span>
-                    <h3 class="text-2xl font-bold mt-2">স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যার</h3>
+                    <span class="text-xs uppercase tracking-wider bg-indigo-900/40 px-2.5 py-1 rounded-md font-semibold">শিক্ষা প্রতিষ্ঠান</span>
+                    <h3 class="brand-display-font text-2xl font-bold mt-2">স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যার</h3>
                 </div>
                 
                 <div class="p-6 flex-1 flex flex-col">
-                    <p class="font-semibold text-indigo-700 mb-2">
+                    <p class="font-bold text-indigo-700 mb-2">
                         "শিক্ষা প্রতিষ্ঠানের প্রশাসনিক কাজ ও একাডেমিক ব্যবস্থাপনাকে করুন ডিজিটাল"
                     </p>
                     <p class="text-slate-600 text-sm mb-6 leading-relaxed">
@@ -215,17 +232,17 @@
             </div>
 
             <!-- Product 3: Custom Business Software -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
-                <div class="bg-slate-800 p-6 text-white">
-                    <div class="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center text-2xl mb-4">
+            <div class="bg-white rounded-2xl border border-rose-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
+                <div class="bg-gradient-to-r from-rose-600 to-orange-600 p-6 text-white">
+                    <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-gears"></i>
                     </div>
-                    <span class="text-xs uppercase tracking-wider bg-slate-700 px-2.5 py-1 rounded-md font-semibold">কর্পোরেট ও ইন্ডাস্ট্রি</span>
-                    <h3 class="text-2xl font-bold mt-2">কাস্টম বিজনেস ও ERP সফটওয়্যার</h3>
+                    <span class="text-xs uppercase tracking-wider bg-rose-900/40 px-2.5 py-1 rounded-md font-semibold">কর্পোরেট ও ইন্ডাস্ট্রি</span>
+                    <h3 class="brand-display-font text-2xl font-bold mt-2">কাস্টম বিজনেস ও ERP সফটওয়্যার</h3>
                 </div>
                 
                 <div class="p-6 flex-1 flex flex-col">
-                    <p class="font-semibold text-slate-800 mb-2">
+                    <p class="font-bold text-rose-700 mb-2">
                         "আপনার ব্যবসার ধরন যেমন, সফটওয়্যারও হবে ঠিক তেমন—কাস্টমাইজড সলিউশন"
                     </p>
                     <p class="text-slate-600 text-sm mb-6 leading-relaxed">
@@ -235,32 +252,32 @@
                     <h4 class="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wide">মূল ফিচারসমূহ:</h4>
                     <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
                         <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-slate-800 mt-1"></i>
+                            <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
                             <span><strong>চাহিদা অনুযায়ী মডিউল:</strong> ইনভেন্টরি, প্রোডাকশন ট্র্যাকিং, HR ও পে-রোল বা অ্যাকাউন্টিং মডিউল।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-slate-800 mt-1"></i>
+                            <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
                             <span><strong>উচ্চ নিরাপত্তা ও ব্যাকআপ:</strong> এনক্রিপ্টেড ডাটাবেস এবং অটোমেটিক ক্লাউড ব্যাকআপ সুবিধা।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-slate-800 mt-1"></i>
+                            <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
                             <span><strong>রোল-বেসড পারমিশন:</strong> মালিক, ম্যানেজার ও স্টাফদের জন্য আলাদা ড্যাশবোর্ড ও অ্যাক্সেস কন্ট্রোল।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-slate-800 mt-1"></i>
+                            <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
                             <span><strong>কাস্টম রিপোর্টিং:</strong> ব্যবসার অগ্রগতি বুঝতে গ্রাফ ও চার্টের মাধ্যমে রিয়েল-টাইম রিপোর্ট।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-slate-800 mt-1"></i>
+                            <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
                             <span><strong>ডেডিকেটেড সাপোর্ট:</strong> ব্যবসা বড় হওয়ার সাথে সাথে নতুন ফিচার আপগ্রেড করার সুবিধা।</span>
                         </li>
                     </ul>
 
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
-                        <button onclick="openDemoModal('কাস্টম বিজনেস ও ERP সফটওয়্যার')" class="bg-slate-800 hover:bg-slate-900 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
+                        <button onclick="openDemoModal('কাস্টম বিজনেস ও ERP সফটওয়্যার')" class="bg-rose-600 hover:bg-rose-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
                             আলোচনা করুন
                         </button>
-                        <a href="https://wa.me/8801404660817?text=আমি%20কাস্টম%20বিজনেস%20সফটওয়্যার%20তৈরি%20করতে%20চাই" target="_blank" class="border border-slate-300 hover:border-slate-800 hover:text-slate-900 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition">
+                        <a href="https://wa.me/8801404660817?text=আমি%20কাস্টম%20বিজনেস%20সফটওয়্যার%20তৈরি%20করতে%20চাই" target="_blank" class="border border-slate-300 hover:border-rose-600 hover:text-rose-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition">
                             কনসালটেশন নিন
                         </a>
                     </div>
@@ -271,15 +288,15 @@
     </section>
 
     <!-- Why Choose Us Section -->
-    <section id="why-us" class="bg-white py-20 border-y border-slate-200">
+    <section id="why-us" class="bg-gradient-to-b from-indigo-50/60 to-white py-20 border-y border-indigo-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-14">
-                <h2 class="text-3xl font-bold text-slate-900 mb-3">কেন smds.com বেছে নেবেন?</h2>
+                <h2 class="brand-display-font text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">কেন আমাদের সফটওয়্যার বেছে নেবেন?</h2>
                 <p class="text-slate-600">আমরা শুধু সফটওয়্যার বিক্রি করি না, আপনার ব্যবসার দীর্ঘমেয়াদী ডিজিটাল পার্টনার হিসেবে পাশে থাকি।</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                <div class="p-6 rounded-2xl bg-white border border-indigo-100 shadow-sm text-center hover:shadow-md transition">
                     <div class="w-14 h-14 mx-auto bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-bolt"></i>
                     </div>
@@ -287,7 +304,7 @@
                     <p class="text-sm text-slate-600">কম্পিউটারে সাধারণ ধারণা থাকলেই যে কেউ খুব সহজে আমাদের সফটওয়্যার চালাতে পারবেন।</p>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                <div class="p-6 rounded-2xl bg-white border border-emerald-100 shadow-sm text-center hover:shadow-md transition">
                     <div class="w-14 h-14 mx-auto bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-shield-halved"></i>
                     </div>
@@ -295,7 +312,7 @@
                     <p class="text-sm text-slate-600">আপনার ব্যবসার প্রতিটি হিসাব ও ডাটা ক্লাউড সার্ভারে নিরাপদ ও সুরক্ষিত থাকে।</p>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                <div class="p-6 rounded-2xl bg-white border border-amber-100 shadow-sm text-center hover:shadow-md transition">
                     <div class="w-14 h-14 mx-auto bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-headset"></i>
                     </div>
@@ -303,7 +320,7 @@
                     <p class="text-sm text-slate-600">যেকোনো প্রয়োজনে ফোন, হোয়াটসঅ্যাপ বা অনলাইন টিমভিউয়ারের মাধ্যমে দ্রুত সমাধান।</p>
                 </div>
 
-                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                <div class="p-6 rounded-2xl bg-white border border-rose-100 shadow-sm text-center hover:shadow-md transition">
                     <div class="w-14 h-14 mx-auto bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-tags"></i>
                     </div>
@@ -316,12 +333,12 @@
 
     <!-- Contact Section -->
     <section id="contact" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-indigo-950 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-2">
+        <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-2">
             
             <!-- Contact Info -->
             <div class="p-8 sm:p-12 text-white flex flex-col justify-between">
                 <div>
-                    <h2 class="text-3xl font-bold mb-4">আপনার ব্যবসার জন্য সফটওয়্যার প্রয়োজন?</h2>
+                    <h2 class="brand-display-font text-3xl font-bold mb-4">আপনার ব্যবসার জন্য সফটওয়্যার প্রয়োজন?</h2>
                     <p class="text-indigo-200 mb-8 leading-relaxed">
                         আজই আমাদের সাথে যোগাযোগ করুন। আমাদের প্রতিনিধি আপনার প্রতিষ্ঠানের চাহিদা বুঝে ফ্রি ডেমো এবং সঠিক পরামর্শ দেবেন।
                     </p>
@@ -378,7 +395,7 @@
 
             <!-- Contact Form -->
             <div class="bg-white p-8 sm:p-12">
-                <h3 class="text-2xl font-bold text-slate-900 mb-2">ডেমো বা কোটেশনের জন্য ফর্মটি পূরণ করুন</h3>
+                <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-2">ডেমো বা কোটেশনের জন্য ফর্মটি পূরণ করুন</h3>
                 <p class="text-sm text-slate-500 mb-6">ফর্ম সাবমিট করলে তথ্য সরাসরি আমাদের WhatsApp-এ চলে যাবে।</p>
                 
                 <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
@@ -407,7 +424,7 @@
                         <textarea id="custNote" rows="3" placeholder="আপনার প্রতিষ্ঠানের নাম বা বিশেষ কোনো চাহিদা থাকলে লিখুন..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold text-lg transition shadow-md cursor-pointer flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-xl font-semibold text-lg transition shadow-md cursor-pointer flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp-এ রিকোয়েস্ট পাঠান
                     </button>
                 </form>
@@ -420,8 +437,8 @@
     <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="text-center sm:text-left">
-                <span class="text-xl font-bold text-white">smds<span class="text-indigo-400">.com</span></span>
-                <p class="text-sm mt-1">© ২০২৬ smds.com (sabuj-ds.pages.dev) — সর্বস্বত্ব সংরক্ষিত।</p>
+                <span class="brand-display-font text-xl font-bold text-white">সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায়</span>
+                <p class="text-sm mt-1">© ২০২৬ sabuj-ds.pages.dev — সর্বস্বত্ব সংরক্ষিত।</p>
             </div>
             <div class="text-sm text-center sm:text-right">
                 <p>ফোন/WhatsApp: <span class="text-white">+880 1404-660817</span></p>
@@ -441,7 +458,7 @@
             <button onclick="closeDemoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <h3 class="text-2xl font-bold text-slate-900 mb-1">ফ্রি লাইভ ডেমো দেখুন</h3>
+            <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-1">ফ্রি লাইভ ডেমো দেখুন</h3>
             <p id="modalSubtitle" class="text-sm text-indigo-600 font-medium mb-5">নির্বাচিত সফটওয়্যার</p>
             
             <form onsubmit="sendModalToWhatsApp(event)" class="space-y-4">
@@ -498,7 +515,7 @@
             const software = document.getElementById('softwareSelect').value;
             const note = document.getElementById('custNote').value;
 
-            const message = `আসসালামু আলাইকুম smds.com (sabuj-ds.pages.dev),\n*নাম:* ${name}\n*মোবাইল:* ${phone}\n*সফটওয়্যার:* ${software}\n*বিস্তারিত:* ${note || 'নেই'}`;
+            const message = `আসসালামু আলাইকুম (sabuj-ds.pages.dev),\n*নাম:* ${name}\n*মোবাইল:* ${phone}\n*সফটওয়্যার:* ${software}\n*বিস্তারিত:* ${note || 'নেই'}`;
             const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
             e.target.reset();
@@ -510,7 +527,7 @@
             const name = document.getElementById('modalName').value;
             const phone = document.getElementById('modalPhone').value;
 
-            const message = `আসসালামু আলাইকুম smds.com, আমি ফ্রি ডেমো দেখতে চাই।\n*সফটওয়্যার:* ${selectedSoftware}\n*নাম:* ${name}\n*মোবাইল:* ${phone}`;
+            const message = `আসসালামু আলাইকুম, আমি ফ্রি ডেমো দেখতে চাই।\n*সফটওয়্যার:* ${selectedSoftware}\n*নাম:* ${name}\n*মোবাইল:* ${phone}`;
             const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
             window.open(url, '_blank');
             e.target.reset();
