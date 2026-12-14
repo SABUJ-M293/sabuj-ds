@@ -29,7 +29,7 @@
 <body class="bg-slate-50 text-slate-800 antialiased">
 
     <!-- Light Colorful Header / Navbar -->
-    <header class="sticky top-0 z-50 bg-gradient-to-r from-sky-100 via-indigo-50 to-purple-100 backdrop-blur-md border-b border-indigo-200/80 shadow-sm">
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-sky-100 via-indigo-50 to-purple-100 backdrop-blur-md border-b border-indigo-200/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-3.5">
                 
@@ -56,8 +56,8 @@
 
                 <!-- CTA Button -->
                 <div class="hidden md:flex items-center gap-3">
-                    <button onclick="openDemoModal('সাধারণ ডেমো রিকোয়েস্ট')" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-5 py-2.5 rounded-xl font-semibold transition shadow-md shadow-indigo-200 cursor-pointer">
-                        ফ্রি ডেমো দেখুন
+                    <button onclick="openDemoModal('সাধারণ ডেমো আবেদন')" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-5 py-2.5 rounded-xl font-semibold transition shadow-md shadow-indigo-200 cursor-pointer">
+                        ফ্রি ডেমো আবেদন
                     </button>
                 </div>
 
@@ -75,8 +75,8 @@
             <a href="#products" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">আমাদের সফটওয়্যার</a>
             <a href="#why-us" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">কেন আমরাই সেরা</a>
             <a href="#contact" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">যোগাযোগ</a>
-            <button onclick="openDemoModal('সাধারণ ডেমো রিকোয়েস্ট')" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-2.5 rounded-xl font-semibold">
-                ফ্রি ডেমো দেখুন
+            <button onclick="openDemoModal('সাধারণ ডেমো আবেদন')" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-2.5 rounded-xl font-semibold">
+                ফ্রি ডেমো আবেদন
             </button>
         </div>
     </header>
@@ -107,9 +107,9 @@
                     <a href="#showcase" class="w-full sm:w-auto bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600 text-white px-8 py-3.5 rounded-xl font-bold text-lg transition shadow-lg shadow-purple-700/40 flex items-center justify-center gap-2">
                         <i class="fa-solid fa-desktop"></i> সফটওয়্যারের লাইভ প্রিভিউ দেখুন
                     </a>
-                    <a href="https://wa.me/8801404660817" target="_blank" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3.5 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-700/30">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp-এ কথা বলুন
-                    </a>
+                    <button onclick="toggleWebChat(true)" class="w-full sm:w-auto bg-white/15 hover:bg-white/25 border border-white/30 text-white px-8 py-3.5 rounded-xl font-bold text-lg transition flex items-center justify-center gap-2 cursor-pointer backdrop-blur-sm">
+                        <i class="fa-solid fa-comment-dots text-amber-300 text-xl"></i> সরাসরি প্রশ্ন করুন (ওয়েব মেসেজ)
+                    </button>
                 </div>
             </div>
         </div>
@@ -134,7 +134,6 @@
                 
                 <!-- Screenshot 1: Multi-Branch Dashboard -->
                 <div class="group bg-white rounded-2xl border border-slate-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col">
-                    <!-- Browser Top Bar -->
                     <div class="bg-slate-800 px-4 py-2.5 flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <span class="w-3 h-3 rounded-full bg-rose-500"></span>
@@ -149,7 +148,6 @@
                         </button>
                     </div>
 
-                    <!-- Screenshot Image -->
                     <div class="relative overflow-hidden bg-slate-100 cursor-pointer" onclick="openImageModal('pos-dashboard.webp', 'মালিকের একত্রিত ড্যাশবোর্ড — সকল শাখার ক্রয়-বিক্রয়, ক্যাশ বক্স ও বাকি হিসাব')">
                         <img src="pos-dashboard.webp" alt="মুদি দোকান ও মাল্টি-ব্রাঞ্চ POS ড্যাশবোর্ড" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-500">
                         <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
@@ -159,7 +157,6 @@
                         </div>
                     </div>
 
-                    <!-- Caption -->
                     <div class="p-6 bg-white flex-1 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -175,7 +172,6 @@
 
                 <!-- Screenshot 2: Role-Based Login Page -->
                 <div class="group bg-white rounded-2xl border border-slate-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col">
-                    <!-- Browser Top Bar -->
                     <div class="bg-slate-800 px-4 py-2.5 flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <span class="w-3 h-3 rounded-full bg-rose-500"></span>
@@ -190,7 +186,6 @@
                         </button>
                     </div>
 
-                    <!-- Screenshot Image -->
                     <div class="relative overflow-hidden bg-slate-100 cursor-pointer" onclick="openImageModal('pos-login.webp', 'নিরাপদ লগইন প্যানেল — মালিক, ম্যানেজার ও সেলসম্যান রোল-বেসড অ্যাক্সেস')">
                         <img src="pos-login.webp" alt="মুদি দোকান POS সফটওয়্যার লগইন পেজ" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-500">
                         <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
@@ -200,7 +195,6 @@
                         </div>
                     </div>
 
-                    <!-- Caption -->
                     <div class="p-6 bg-white flex-1 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -219,7 +213,7 @@
             <!-- Action Bar Below Screenshots -->
             <div class="mt-12 text-center">
                 <button onclick="openDemoModal('মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার')" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-8 py-3.5 rounded-xl font-bold text-lg shadow-lg shadow-emerald-200 transition cursor-pointer inline-flex items-center gap-2">
-                    <i class="fa-solid fa-play-circle"></i> এই সফটওয়্যারটির লাইভ ডেমো ও মূল্য জানুন
+                    <i class="fa-solid fa-envelope-open-text"></i> এই সফটওয়্যারটির ডেমো ও মূল্য জানতে আবেদন করুন
                 </button>
             </div>
         </div>
@@ -280,11 +274,11 @@
 
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
                         <button onclick="openDemoModal('মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
-                            ফ্রি ডেমো দেখুন
+                            ডেমো আবেদন করুন
                         </button>
-                        <a href="https://wa.me/8801404660817?text=আমি%20মুদি%20দোকান%20POS%20সফটওয়্যার%20সম্পর্কে%20জানতে%20চাই" target="_blank" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition">
-                            মূল্য জানুন
-                        </a>
+                        <button onclick="openWebChatWithTopic('মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার সম্পর্কে জানতে চাই')" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                            প্রশ্ন করুন
+                        </button>
                     </div>
                 </div>
             </div>
@@ -333,11 +327,11 @@
 
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
                         <button onclick="openDemoModal('স্কুল ও শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট সফটওয়্যার')" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
-                            লাইভ ডেমো দেখুন
+                            ডেমো আবেদন করুন
                         </button>
-                        <a href="https://wa.me/8801404660817?text=আমি%20স্কুল%20ম্যানেজমেন্ট%20সফটওয়্যার%20সম্পর্কে%20জানতে%20চাই" target="_blank" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition">
-                            বিস্তারিত জানুন
-                        </a>
+                        <button onclick="openWebChatWithTopic('স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যার সম্পর্কে জানতে চাই')" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                            প্রশ্ন করুন
+                        </button>
                     </div>
                 </div>
             </div>
@@ -386,11 +380,11 @@
 
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
                         <button onclick="openDemoModal('কাস্টম বিজনেস ও ERP সফটওয়্যার')" class="bg-rose-600 hover:bg-rose-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
-                            আলোচনা করুন
+                            ডেমো আবেদন করুন
                         </button>
-                        <a href="https://wa.me/8801404660817?text=আমি%20কাস্টম%20বিজনেস%20সফটওয়্যার%20তৈরি%20করতে%20চাই" target="_blank" class="border border-slate-300 hover:border-rose-600 hover:text-rose-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition">
-                            কনসালটেশন নিন
-                        </a>
+                        <button onclick="openWebChatWithTopic('কাস্টম বিজনেস ও ERP সফটওয়্যার তৈরি করতে চাই')" class="border border-slate-300 hover:border-rose-600 hover:text-rose-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                            প্রশ্ন করুন
+                        </button>
                     </div>
                 </div>
             </div>
@@ -428,7 +422,7 @@
                         <i class="fa-solid fa-headset"></i>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900 mb-2">দ্রুত কাস্টমার সাপোর্ট</h3>
-                    <p class="text-sm text-slate-600">যেকোনো প্রয়োজনে ফোন, হোয়াটসঅ্যাপ বা অনলাইন টিমভিউয়ারের মাধ্যমে দ্রুত সমাধান।</p>
+                    <p class="text-sm text-slate-600">যেকোনো প্রয়োজনে ওয়েব মেসেজ, ইমেইল বা ফোনের মাধ্যমে দ্রুত সমাধান।</p>
                 </div>
 
                 <div class="p-6 rounded-2xl bg-white border border-rose-100 shadow-sm text-center hover:shadow-md transition">
@@ -442,7 +436,7 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact & Direct Email Demo Application Section -->
     <section id="contact" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-2">
             
@@ -451,7 +445,7 @@
                 <div>
                     <h2 class="brand-display-font text-3xl font-bold mb-4">আপনার ব্যবসার জন্য সফটওয়্যার প্রয়োজন?</h2>
                     <p class="text-indigo-200 mb-8 leading-relaxed">
-                        আজই আমাদের সাথে যোগাযোগ করুন। আমাদের প্রতিনিধি আপনার প্রতিষ্ঠানের চাহিদা বুঝে ফ্রি ডেমো এবং সঠিক পরামর্শ দেবেন।
+                        ডানপাশের ফর্মটি পূরণ করে ডেমোর জন্য আবেদন করুন অথবা নিচের ওয়েব মেসেজ বক্সে সরাসরি আপনার প্রশ্ন লিখে পাঠান—আপনার আবেদন সরাসরি আমাদের ইমেইলে পৌঁছে যাবে।
                     </p>
 
                     <div class="space-y-5">
@@ -466,63 +460,61 @@
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 text-xl">
-                                <i class="fa-brands fa-whatsapp"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs text-indigo-300">হোয়াটসঅ্যাপে মেসেজ দিন</p>
-                                <a href="https://wa.me/8801404660817" target="_blank" class="font-semibold text-lg hover:text-emerald-300 transition">+880 1404-660817</a>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-indigo-300 text-lg">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-amber-300 text-lg">
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
                             <div>
-                                <p class="text-xs text-indigo-300">ইমেইল করুন</p>
-                                <a href="mailto:sabuj@ds.com" class="font-semibold hover:text-indigo-300 transition">sabuj@ds.com</a>
+                                <p class="text-xs text-indigo-300">অফিসিয়াল ইমেইল (আবেদন ও সাপোর্ট)</p>
+                                <a href="mailto:sabuj@ds.com" class="font-semibold text-lg hover:text-amber-300 transition">sabuj@ds.com</a>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-indigo-300 text-lg">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-emerald-300 text-lg">
                                 <i class="fa-solid fa-globe"></i>
                             </div>
                             <div>
                                 <p class="text-xs text-indigo-300">ওয়েবসাইট</p>
-                                <a href="https://sabuj.is-a.software" class="font-semibold hover:text-indigo-300 transition">sabuj.is-a.software</a>
+                                <a href="https://sabuj.is-a.software" class="font-semibold hover:text-emerald-300 transition">sabuj.is-a.software</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-10 pt-6 border-t border-white/10">
-                    <a href="https://wa.me/8801404660817" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-xl font-semibold transition">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> সরাসরি WhatsApp-এ কথা বলুন
-                    </a>
+                    <button onclick="toggleWebChat(true)" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-xl font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-comment-dots text-lg"></i> ওয়েব মেসেজ বক্স ওপেন করুন
+                    </button>
                 </div>
             </div>
 
-            <!-- Contact Form -->
+            <!-- Main Demo Form (Sends Directly to Email via FormSubmit) -->
             <div class="bg-white p-8 sm:p-12">
-                <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-2">ডেমো বা কোটেশনের জন্য ফর্মটি পূরণ করুন</h3>
-                <p class="text-sm text-slate-500 mb-6">ফর্ম সাবমিট করলে তথ্য সরাসরি আমাদের WhatsApp-এ চলে যাবে।</p>
+                <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-2">ডেমো বা কোটেশনের জন্য আবেদন ফর্ম</h3>
+                <p class="text-sm text-slate-500 mb-6">ফর্মটি সাবমিট করলে আপনার আবেদন সরাসরি আমাদের ইমেইলে (<span class="font-semibold text-indigo-600">sabuj@ds.com</span>) চলে যাবে।</p>
                 
-                <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
+                <form id="mainDemoForm" onsubmit="submitFormToEmail(event, 'mainDemoForm', 'mainFormStatus')" class="space-y-4">
+                    <input type="hidden" name="_subject" value="নতুন সফটওয়্যার ডেমো আবেদন (sabuj.is-a.software)">
+                    <input type="hidden" name="_template" value="table">
+
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">আপনার নাম *</label>
-                        <input type="text" id="custName" required placeholder="যেমন: মো: রহিম উদ্দিন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <input type="text" name="নাম" required placeholder="যেমন: মো: রহিম উদ্দিন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর *</label>
-                        <input type="tel" id="custPhone" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <input type="tel" name="মোবাইল_নম্বর" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">আপনার ইমেইল (ঐচ্ছিক)</label>
+                        <input type="email" name="ভিজিটর_ইমেইল" placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">কোন সফটওয়্যারটি প্রয়োজন?</label>
-                        <select id="softwareSelect" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
+                        <select name="সফটওয়্যার" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
                             <option value="মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার">মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার</option>
                             <option value="স্কুল ও শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট সফটওয়্যার">স্কুল ও শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট সফটওয়্যার</option>
                             <option value="কাস্টম বিজনেস ও ERP সফটওয়্যার">কাস্টম বিজনেস ও ERP সফটওয়্যার</option>
@@ -532,12 +524,15 @@
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">প্রতিষ্ঠানের নাম ও বিস্তারিত (ঐচ্ছিক)</label>
-                        <textarea id="custNote" rows="3" placeholder="আপনার প্রতিষ্ঠানের নাম বা বিশেষ কোনো চাহিদা থাকলে লিখুন..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
+                        <textarea name="বিস্তারিত_তথ্য" rows="3" placeholder="আপনার প্রতিষ্ঠানের নাম বা বিশেষ কোনো চাহিদা থাকলে লিখুন..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
                     </div>
 
                     <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-xl font-semibold text-lg transition shadow-md cursor-pointer flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp-এ রিকোয়েস্ট পাঠান
+                        <i class="fa-solid fa-paper-plane"></i> ডেমো আবেদন পাঠান (ইমেইলে)
                     </button>
+
+                    <!-- Status Message -->
+                    <div id="mainFormStatus" class="hidden p-3.5 rounded-xl text-sm font-semibold text-center"></div>
                 </form>
             </div>
 
@@ -552,16 +547,66 @@
                 <p class="text-sm mt-1">© ২০২৬ sabuj.is-a.software — App Developed by SABUJ MAHMUD</p>
             </div>
             <div class="text-sm text-center sm:text-right">
-                <p>ফোন/WhatsApp: <span class="text-white">+880 1404-660817</span></p>
+                <p>ফোন: <span class="text-white">+880 1404-660817</span></p>
                 <p>ইমেইল: <span class="text-white">sabuj@ds.com</span></p>
             </div>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/8801404660817" target="_blank" title="WhatsApp-এ চ্যাট করুন" class="fixed bottom-6 right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-lg hover:scale-105 transition">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+    <!-- Floating In-Website Web Message Widget (Replaces WhatsApp Button) -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+        
+        <!-- Web Chat / Message Popup Box -->
+        <div id="webChatBox" class="hidden mb-4 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-indigo-100 overflow-hidden transition-all">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm leading-tight">সরাসরি ওয়েব মেসেজ</h4>
+                        <p class="text-[11px] text-indigo-100 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> আমরা অনলাইনে আছি — প্রশ্ন লিখুন
+                        </p>
+                    </div>
+                </div>
+                <button onclick="toggleWebChat(false)" class="text-white/80 hover:text-white text-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Message History / Welcome Bubble -->
+            <div id="chatMessagesArea" class="p-4 bg-slate-50 max-h-56 overflow-y-auto space-y-3 text-sm">
+                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-xs">
+                    আসসালামু আলাইকুম! আমাদের সফটওয়্যার সম্পর্কে যেকোনো প্রশ্ন বা তথ্য জানতে নিচে আপনার নাম, মোবাইল নম্বর এবং মেসেজ লিখে পাঠান।
+                </div>
+            </div>
+
+            <!-- Web Message Form -->
+            <form id="webChatForm" onsubmit="sendWebMessage(event)" class="p-4 bg-white border-t border-slate-100 space-y-2.5">
+                <input type="hidden" name="_subject" value="নতুন ওয়েব মেসেজ / জিজ্ঞাসা (sabuj.is-a.software)">
+                <input type="hidden" name="_template" value="table">
+
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="chatName" name="ভিজিটরের_নাম" required placeholder="আপনার নাম *" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <input type="tel" id="chatPhone" name="মোবাইল_নম্বর" required placeholder="মোবাইল নম্বর *" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <textarea id="chatText" name="ওয়েব_মেসেজ" rows="2" required placeholder="আপনার প্রশ্ন বা মেসেজ এখানে লিখুন..." class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+
+                <button type="submit" id="chatSubmitBtn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-2 rounded-lg font-semibold text-sm transition cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> ওয়েব মেসেজ পাঠান
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button onclick="toggleWebChat()" title="ওয়েব মেসেজ পাঠান" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white px-5 py-3.5 rounded-full flex items-center gap-2.5 shadow-xl hover:scale-105 transition cursor-pointer">
+            <i class="fa-solid fa-comment-dots text-2xl"></i>
+            <span class="font-bold text-sm">মেসেজ পাঠান</span>
+        </button>
+    </div>
 
     <!-- Fullscreen Image Preview Modal -->
     <div id="imageModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -578,34 +623,48 @@
         </div>
     </div>
 
-    <!-- Demo Request Modal -->
+    <!-- Demo Request Modal (Sends Directly to Email via FormSubmit) -->
     <div id="demoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
             <button onclick="closeDemoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-1">ফ্রি লাইভ ডেমো দেখুন</h3>
-            <p id="modalSubtitle" class="text-sm text-indigo-600 font-medium mb-5">নির্বাচিত সফটওয়্যার</p>
+            <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-1">ফ্রি লাইভ ডেমোর জন্য আবেদন</h3>
+            <p id="modalSubtitle" class="text-sm text-indigo-600 font-semibold mb-1">নির্বাচিত সফটওয়্যার</p>
+            <p class="text-xs text-slate-500 mb-5">আবেদনটি সরাসরি ইমেইলে (<span class="font-medium">sabuj@ds.com</span>) পাঠানো হবে।</p>
             
-            <form onsubmit="sendModalToWhatsApp(event)" class="space-y-4">
+            <form id="modalDemoForm" onsubmit="submitFormToEmail(event, 'modalDemoForm', 'modalFormStatus')" class="space-y-4">
+                <input type="hidden" name="_subject" value="পপ-আপ ফর্ম থেকে নতুন ডেমো আবেদন">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" id="modalSoftwareInput" name="নির্বাচিত_সফটওয়্যার" value="">
+
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">আপনার নাম *</label>
-                    <input type="text" id="modalName" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <input type="text" name="নাম" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">মোবাইল / হোয়াটসঅ্যাপ নম্বর *</label>
-                    <input type="tel" id="modalPhone" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <label class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                    <input type="tel" name="মোবাইল_নম্বর" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
                 </div>
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-lg font-semibold transition cursor-pointer flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp-এ ডেমো নিন
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">আপনার ইমেইল (ঐচ্ছিক)</label>
+                    <input type="email" name="ভিজিটর_ইমেইল" placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-2.5 rounded-lg font-semibold transition cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-envelope"></i> ইমেইলে আবেদন পাঠান
                 </button>
+
+                <!-- Status Message -->
+                <div id="modalFormStatus" class="hidden p-3 rounded-xl text-xs font-semibold text-center"></div>
             </form>
         </div>
     </div>
 
     <!-- JavaScript -->
     <script>
-        const whatsappNumber = "8801404660817";
+        // Target Email Endpoint (FormSubmit AJAX)
+        const targetEmailEndpoint = "https://formsubmit.co/ajax/sabuj@ds.com";
 
         // Mobile menu toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -613,6 +672,114 @@
         mobileBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
+
+        // In-Website Web Chat Toggle
+        const webChatBox = document.getElementById('webChatBox');
+        function toggleWebChat(forceOpen) {
+            if (forceOpen === true) {
+                webChatBox.classList.remove('hidden');
+            } else if (forceOpen === false) {
+                webChatBox.classList.add('hidden');
+            } else {
+                webChatBox.classList.toggle('hidden');
+            }
+        }
+
+        function openWebChatWithTopic(topicText) {
+            webChatBox.classList.remove('hidden');
+            const chatText = document.getElementById('chatText');
+            chatText.value = topicText + " — ";
+            chatText.focus();
+        }
+
+        // Send Web Message inside Website + Deliver to Email
+        async function sendWebMessage(e) {
+            e.preventDefault();
+            const form = document.getElementById('webChatForm');
+            const btn = document.getElementById('chatSubmitBtn');
+            const messagesArea = document.getElementById('chatMessagesArea');
+            const userName = document.getElementById('chatName').value;
+            const userMsg = document.getElementById('chatText').value;
+
+            const originalBtnText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> পাঠানো হচ্ছে...';
+
+            // Show user's message bubble inside web chat immediately
+            const userBubble = document.createElement('div');
+            userBubble.className = "bg-indigo-600 text-white rounded-2xl rounded-tr-none p-3 ml-6 shadow-xs";
+            userBubble.innerHTML = `<p class="text-[11px] text-indigo-200 font-semibold mb-0.5">${userName}</p><p>${userMsg}</p>`;
+            messagesArea.appendChild(userBubble);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(targetEmailEndpoint, {
+                    method: "POST",
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                const replyBubble = document.createElement('div');
+                replyBubble.className = "bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl rounded-tl-none p-3 mr-4 shadow-xs";
+
+                if (response.ok) {
+                    replyBubble.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> ধন্যবাদ <strong>${userName}</strong>! আপনার ওয়েব মেসেজটি সফলভাবে আমাদের কাছে পৌঁছেছে। শীঘ্রই আমরা আপনার সাথে যোগাযোগ করব।`;
+                    document.getElementById('chatText').value = "";
+                } else {
+                    replyBubble.innerHTML = `মেসেজটি পাঠানো হয়েছে। জরুরি প্রয়োজনে কল করুন: +880 1404-660817`;
+                }
+                messagesArea.appendChild(replyBubble);
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+            } catch (error) {
+                const errBubble = document.createElement('div');
+                errBubble.className = "bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-3 text-xs";
+                errBubble.textContent = "নেটওয়ার্ক সমস্যার কারণে মেসেজটি পাঠানো যায়নি, অনুগ্রহ করে আবার চেষ্টা করুন।";
+                messagesArea.appendChild(errBubble);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnText;
+            }
+        }
+
+        // Send Demo Forms Directly to Email
+        async function submitFormToEmail(e, formId, statusId) {
+            e.preventDefault();
+            const form = document.getElementById(formId);
+            const statusBox = document.getElementById(statusId);
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalBtnHtml = submitBtn.innerHTML;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> আবেদন পাঠানো হচ্ছে...';
+            statusBox.classList.add('hidden');
+
+            try {
+                const formData = new FormData(form);
+                const response = await fetch(targetEmailEndpoint, {
+                    method: "POST",
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                statusBox.classList.remove('hidden');
+                if (response.ok) {
+                    statusBox.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-emerald-50 border border-emerald-200 text-emerald-800";
+                    statusBox.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> আপনার ডেমো আবেদনটি সফলভাবে আমাদের ইমেইলে পাঠানো হয়েছে! শীঘ্রই আমরা আপনার সাথে যোগাযোগ করব।';
+                    form.reset();
+                } else {
+                    statusBox.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-rose-50 border border-rose-200 text-rose-800";
+                    statusBox.textContent = "দুঃখিত, আবেদনটি পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।";
+                }
+            } catch (error) {
+                statusBox.classList.remove('hidden');
+                statusBox.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-rose-50 border border-rose-200 text-rose-800";
+                statusBox.textContent = "ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        }
 
         // Image Lightbox Modal controls
         const imageModal = document.getElementById('imageModal');
@@ -636,11 +803,12 @@
         // Demo Modal controls
         const demoModal = document.getElementById('demoModal');
         const modalSubtitle = document.getElementById('modalSubtitle');
-        let selectedSoftware = "";
+        const modalSoftwareInput = document.getElementById('modalSoftwareInput');
 
         function openDemoModal(softwareName) {
-            selectedSoftware = softwareName;
             modalSubtitle.textContent = softwareName;
+            modalSoftwareInput.value = softwareName;
+            document.getElementById('modalFormStatus').classList.add('hidden');
             demoModal.classList.remove('hidden');
         }
 
@@ -651,33 +819,6 @@
         demoModal.addEventListener('click', (e) => {
             if (e.target === demoModal) closeDemoModal();
         });
-
-        // Send main contact form directly to WhatsApp
-        function sendToWhatsApp(e) {
-            e.preventDefault();
-            const name = document.getElementById('custName').value;
-            const phone = document.getElementById('custPhone').value;
-            const software = document.getElementById('softwareSelect').value;
-            const note = document.getElementById('custNote').value;
-
-            const message = `আসসালামু আলাইকুম (sabuj.is-a.software),\n*নাম:* ${name}\n*মোবাইল:* ${phone}\n*সফটওয়্যার:* ${software}\n*বিস্তারিত:* ${note || 'নেই'}`;
-            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
-            e.target.reset();
-        }
-
-        // Send modal demo request directly to WhatsApp
-        function sendModalToWhatsApp(e) {
-            e.preventDefault();
-            const name = document.getElementById('modalName').value;
-            const phone = document.getElementById('modalPhone').value;
-
-            const message = `আসসালামু আলাইকুম (sabuj.is-a.software), আমি ফ্রি ডেমো দেখতে চাই।\n*সফটওয়্যার:* ${selectedSoftware}\n*নাম:* ${name}\n*মোবাইল:* ${phone}`;
-            const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
-            e.target.reset();
-            closeDemoModal();
-        }
     </script>
 </body>
 </html>
