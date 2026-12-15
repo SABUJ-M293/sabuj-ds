@@ -46,7 +46,7 @@
         }
     </style>
 
-    <!-- Smart Image Fallback Loader (Automatically finds .jpg, .webp, or .png) -->
+    <!-- Smart Image Fallback Loader -->
     <script>
         function fixBrokenImage(img, baseName) {
             const extensions = ['.jpg', '.jpeg', '.webp', '.png'];
@@ -123,7 +123,7 @@
         </div>
     </header>
 
-    <!-- Featured Promotional Posters Showcase (Your Exact 2 Posters Side-by-Side) -->
+    <!-- Featured Promotional Posters Showcase -->
     <section id="victory-posters" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-slate-900 to-red-950 text-white py-14 lg:py-20 border-b-4 border-red-600">
         <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-1/3 right-1/4 w-96 h-96 bg-red-600/25 rounded-full blur-3xl pointer-events-none"></div>
@@ -318,8 +318,8 @@
                         <button onclick="openDemoModal('মুদি দোকান POS সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
                             ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('মুদি দোকান POS সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
-                            AI-কে জিজ্ঞাসা করুন
+                        <button onclick="askQuickQuestion('মুদি দোকান POS সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-comment-dots"></i> মেসেজ করুন
                         </button>
                     </div>
                 </div>
@@ -363,8 +363,8 @@
                         <button onclick="openDemoModal('স্কুল ম্যানেজমেন্ট সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
                             ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('স্কুল ম্যানেজমেন্ট সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
-                            AI-কে জিজ্ঞাসা করুন
+                        <button onclick="askQuickQuestion('স্কুল ম্যানেজমেন্ট সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-comment-dots"></i> মেসেজ করুন
                         </button>
                     </div>
                 </div>
@@ -408,8 +408,8 @@
                         <button onclick="openDemoModal('কাস্টম বিজনেস সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-rose-600 hover:bg-rose-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
                             ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('কাস্টম সফটওয়্যার বানাতে কত খরচ ও সময় লাগে?')" class="border border-slate-300 hover:border-rose-600 hover:text-rose-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
-                            AI-কে জিজ্ঞাসা করুন
+                        <button onclick="askQuickQuestion('কাস্টম সফটওয়্যার বানাতে কত খরচ ও সময় লাগে?')" class="border border-slate-300 hover:border-rose-600 hover:text-rose-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-comment-dots"></i> মেসেজ করুন
                         </button>
                     </div>
                 </div>
@@ -428,7 +428,7 @@
                     <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">🇧🇩 বিজয়ের মাসে ৫০% ছাড় চলছে</span>
                     <h2 class="brand-display-font text-3xl font-bold mb-4">আজই আবেদন করে ৫০% ডিসকাউন্ট নিশ্চিত করুন!</h2>
                     <p class="text-emerald-100/90 mb-8 leading-relaxed">
-                        ডানপাশের ফর্মটি পূরণ করে ডেমোর জন্য আবেদন করুন অথবা নিচের AI অ্যাসিস্ট্যান্ট বক্সে সরাসরি আপনার প্রশ্ন লিখুন—তাৎক্ষণিক AI উত্তর পাবেন এবং আপনার আবেদন সরাসরি আমাদের ইমেইলে পৌঁছে যাবে।
+                        ডানপাশের ফর্মটি পূরণ করে ডেমোর জন্য আবেদন করুন অথবা মেসেজ বক্স ও হোয়াটসঅ্যাপে সরাসরি আপনার প্রশ্ন পাঠান।
                     </p>
 
                     <div class="space-y-5">
@@ -439,6 +439,16 @@
                             <div>
                                 <p class="text-xs text-emerald-200">সরাসরি কল করুন</p>
                                 <a href="tel:+8801404660817" class="font-semibold text-lg hover:text-amber-300 transition">+880 1404-660817</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-emerald-400 text-xl">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-emerald-200">WhatsApp-এ মেসেজ দিন</p>
+                                <a href="https://wa.me/8801404660817" target="_blank" class="font-semibold text-lg hover:text-emerald-300 transition">+880 1404-660817</a>
                             </div>
                         </div>
 
@@ -464,10 +474,14 @@
                     </div>
                 </div>
 
-                <div class="mt-10 pt-6 border-t border-white/10">
-                    <button onclick="toggleWebChat(true)" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-xl font-semibold transition cursor-pointer">
-                        <i class="fa-solid fa-robot text-lg"></i> AI চ্যাট অ্যাসিস্ট্যান্ট ওপেন করুন
+                <!-- Clean Message Icon + WhatsApp Buttons (No "AI" Text) -->
+                <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-3">
+                    <button onclick="toggleWebChat(true)" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-xl font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-comment-dots text-lg"></i> মেসেজ পাঠান
                     </button>
+                    <a href="https://wa.me/8801404660817" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-xl font-semibold transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp-এ কথা বলুন
+                    </a>
                 </div>
             </div>
 
@@ -520,7 +534,7 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer (Completely Unobstructed Phone & Email) -->
     <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="text-center sm:text-left">
@@ -528,72 +542,81 @@
                 <p class="text-sm mt-1">© ২০২৬ sabuj.is-a.software — App Developed by SABUJ MAHMUD</p>
             </div>
             <div class="text-sm text-center sm:text-right">
-                <p>ফোন: <span class="text-white">+880 1404-660817</span></p>
-                <p>ইমেইল: <span class="text-white">sabuj@ds.com</span></p>
+                <p>ফোন: <a href="tel:+8801404660817" class="text-white font-semibold hover:text-emerald-400 transition">+880 1404-660817</a></p>
+                <p>ইমেইল: <a href="mailto:sabuj@ds.com" class="text-white font-semibold hover:text-amber-300 transition">sabuj@ds.com</a></p>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Smart AI Auto-Reply Chat Widget -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        <div id="webChatBox" class="hidden mb-4 w-[340px] sm:w-[390px] bg-white rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden transition-all">
-            <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-red-600 p-4 text-white flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-sm leading-tight flex items-center gap-1.5">
-                            স্মার্ট AI অ্যাসিস্ট্যান্ট <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded">AI</span>
-                        </h4>
-                        <p class="text-[11px] text-emerald-100 flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-amber-300 inline-block"></span> বিজয় অফার ও সাপোর্ট চালু আছে
-                        </p>
-                    </div>
-                </div>
-                <button onclick="toggleWebChat(false)" class="text-white/80 hover:text-white text-lg cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+    <!-- Floating Side Dock: Middle-Right Position (Never covers Footer Phone/Email) -->
+    <div class="fixed top-1/2 -translate-y-1/2 right-3 sm:right-5 z-50 flex flex-col items-end gap-3">
+        
+        <!-- Message Icon Only (No "AI" text, Automated Smart Reply Inside) -->
+        <button onclick="toggleWebChat()" title="সরাসরি মেসেজ করুন" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-600 hover:scale-110 text-white flex items-center justify-center shadow-xl border-2 border-white/80 transition cursor-pointer relative">
+            <i class="fa-solid fa-comment-dots text-2xl"></i>
+            <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-white rounded-full"></span>
+        </button>
 
-            <div id="chatMessagesArea" class="p-4 bg-slate-50 h-64 overflow-y-auto space-y-3 text-sm">
-                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-xs">
-                    আসসালামু আলাইকুম ও মহান বিজয় দিবসের শুভেচ্ছা! 🇧🇩 বিজয়ের মাসে আমাদের যেকোনো সফটওয়্যারে চলছে <strong>৫০% ডিসকাউন্ট (কোড: BIJOY50)</strong>। যেকোনো প্রশ্ন লিখুন—আমি সাথে সাথে উত্তর দেব!
+        <!-- WhatsApp Direct Icon -->
+        <a href="https://wa.me/8801404660817" target="_blank" title="WhatsApp-এ কথা বলুন" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 hover:scale-110 text-white flex items-center justify-center shadow-xl border-2 border-white/80 transition">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+
+    </div>
+
+    <!-- Automated Web Messaging Popup Box (No "AI" label anywhere) -->
+    <div id="webChatBox" class="hidden fixed top-1/2 -translate-y-1/2 right-20 sm:right-24 z-50 w-[310px] sm:w-[370px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transition-all">
+        <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-indigo-700 p-4 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-comment-dots"></i>
                 </div>
-                
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                    <button type="button" onclick="sendQuickAI('৫০% ডিসকাউন্ট অফারটি কীভাবে পাব?')" class="text-[11px] bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2.5 py-1 rounded-full font-semibold cursor-pointer transition">
-                        ৫০% ডিসকাউন্ট কীভাবে পাব?
-                    </button>
-                    <button type="button" onclick="sendQuickAI('POS সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        POS প্যাকেজ ও দাম?
-                    </button>
-                    <button type="button" onclick="sendQuickAI('স্কুল সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        স্কুল সফটওয়্যার দাম?
-                    </button>
+                <div>
+                    <h4 class="font-bold text-sm leading-tight">সরাসরি মেসেজ সাপোর্ট</h4>
+                    <p class="text-[11px] text-emerald-100 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-300 inline-block"></span> অনলাইনে সক্রিয় — প্রশ্ন লিখুন
+                    </p>
                 </div>
             </div>
-
-            <form id="aiChatForm" onsubmit="handleAIChatSubmit(event)" class="p-3 bg-white border-t border-slate-200">
-                <div class="flex items-center gap-2">
-                    <input type="text" id="aiUserInput" required placeholder="এখানে আপনার প্রশ্ন লিখুন..." class="flex-1 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
-                    <button type="submit" class="bg-gradient-to-r from-emerald-600 to-red-600 text-white w-10 h-10 rounded-xl flex items-center justify-center transition cursor-pointer shrink-0">
-                        <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                </div>
-                <div class="mt-2 flex justify-between items-center text-[11px] text-slate-500 px-1">
-                    <span>AI অটো-রিপ্লাই সক্রিয়</span>
-                    <button type="button" onclick="openDemoModal('চ্যাট থেকে ৫০% ছাড়ে ডেমো আবেদন')" class="text-red-600 hover:underline font-bold cursor-pointer">
-                        ইমেইলে আবেদন পাঠান →
-                    </button>
-                </div>
-            </form>
+            <button onclick="toggleWebChat(false)" class="text-white/80 hover:text-white text-lg cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
-        <button onclick="toggleWebChat()" title="AI অ্যাসিস্ট্যান্টের সাথে কথা বলুন" class="bg-gradient-to-r from-emerald-600 via-teal-600 to-red-600 hover:from-emerald-700 hover:to-red-700 text-white px-5 py-3.5 rounded-full flex items-center gap-2.5 shadow-xl hover:scale-105 transition cursor-pointer">
-            <i class="fa-solid fa-robot text-2xl"></i>
-            <span class="font-bold text-sm">AI সাপোর্ট ও ৫০% অফার</span>
-        </button>
+        <div id="chatMessagesArea" class="p-4 bg-slate-50 h-60 overflow-y-auto space-y-3 text-sm">
+            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-xs">
+                আসসালামু আলাইকুম! 🇧🇩 বিজয়ের মাসে আমাদের যেকোনো সফটওয়্যারে চলছে <strong>৫০% ডিসকাউন্ট (কোড: BIJOY50)</strong>। যেকোনো প্রশ্ন নিচে লিখুন অথবা WhatsApp-এ সরাসরি কথা বলুন।
+            </div>
+            
+            <div class="flex flex-wrap gap-1.5 pt-1">
+                <button type="button" onclick="sendQuickMessage('৫০% ডিসকাউন্ট অফারটি কীভাবে পাব?')" class="text-[11px] bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2.5 py-1 rounded-full font-semibold cursor-pointer transition">
+                    ৫০% ডিসকাউন্ট কীভাবে পাব?
+                </button>
+                <button type="button" onclick="sendQuickMessage('POS সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                    POS প্যাকেজ ও দাম?
+                </button>
+                <button type="button" onclick="sendQuickMessage('স্কুল সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                    স্কুল সফটওয়্যার দাম?
+                </button>
+            </div>
+        </div>
+
+        <form id="autoChatForm" onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200">
+            <div class="flex items-center gap-2">
+                <input type="text" id="chatUserInput" required placeholder="এখানে আপনার প্রশ্ন লিখুন..." class="flex-1 px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
+                <button type="submit" class="bg-gradient-to-r from-emerald-600 to-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center transition cursor-pointer shrink-0">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="mt-2.5 pt-2 border-t border-slate-100 flex justify-between items-center text-[11px]">
+                <a href="https://wa.me/8801404660817" target="_blank" class="text-emerald-600 hover:underline font-bold flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp-এ চ্যাট করুন
+                </a>
+                <button type="button" onclick="openDemoModal('মেসেজ বক্স থেকে ডেমো আবেদন')" class="text-red-600 hover:underline font-bold cursor-pointer">
+                    ইমেইলে আবেদন পাঠান →
+                </button>
+            </div>
+        </form>
     </div>
 
     <!-- Fullscreen Image Preview Modal -->
@@ -687,24 +710,24 @@
             else webChatBox.classList.toggle('hidden');
         }
 
-        function askAIQuestion(questionText) {
+        function askQuickQuestion(questionText) {
             webChatBox.classList.remove('hidden');
-            sendQuickAI(questionText);
+            sendQuickMessage(questionText);
         }
 
-        function sendQuickAI(text) {
+        function sendQuickMessage(text) {
             appendUserMessage(text);
-            triggerAIResponse(text);
+            triggerAutoResponse(text);
         }
 
-        function handleAIChatSubmit(e) {
+        function handleChatSubmit(e) {
             e.preventDefault();
-            const input = document.getElementById('aiUserInput');
+            const input = document.getElementById('chatUserInput');
             const text = input.value.trim();
             if (!text) return;
             input.value = "";
             appendUserMessage(text);
-            triggerAIResponse(text);
+            triggerAutoResponse(text);
         }
 
         function appendUserMessage(text) {
@@ -715,11 +738,11 @@
             chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
         }
 
-        function generateAIReply(userText) {
+        function generateAutoReply(userText) {
             const q = userText.toLowerCase();
 
             if (q.includes('মুদি') || q.includes('দোকান') || q.includes('pos') || q.includes('বাকি') || q.includes('শাখা')) {
-                return `<strong>মুদি দোকান ও POS প্যাকেজসমূহ:</strong><br>• <strong>স্টার্টার:</strong> ৳৫০০/মাস (বাৎসরিক ৳৫,০০০ — ২ মাস ফ্রি)<br>• <strong>বিজনেস গ্রোথ:</strong> ৳১,০০০/মাস (বাৎসরিক ৳১০,০০০ — ২ মাস ফ্রি)<br>• <strong>মাল্টি-ব্রাঞ্চ প্রো:</strong> ৳২,০০০/মাস (বাৎসরিক ৳২০,০০০ — ২ মাস ফ্রি)<br>🇧🇩 বিজয় অফারে <strong>৫০% ছাড়</strong> পেতে <button onclick="openDemoModal('মুদি দোকান POS প্যাকেজ (৫০% ছাড়)')" class="underline font-bold text-red-600 cursor-pointer">এখানে আবেদন করুন</button>।`;
+                return `<strong>মুদি দোকান ও POS প্যাকেজসমূহ:</strong><br>• <strong>স্টার্টার:</strong> ৳৫০০/মাস (বাৎসরিক ৳৫,০০০ — ২ মাস ফ্রি)<br>• <strong>বিজনেস গ্রোথ:</strong> ৳১,০০০/মাস (বাৎসরিক ৳১০,০০০ — ২ মাস ফ্রি)<br>• <strong>মাল্টি-ব্রাঞ্চ প্রো:</strong> ৳২,০০০/মাস (বাৎসরিক ৳২০,০০০ — ২ মাস ফ্রি)<br>🇧🇩 বিজয় অফারে <strong>৫০% ছাড়</strong> পেতে <button onclick="openDemoModal('মুদি দোকান POS প্যাকেজ (৫০% ছাড়)')" class="underline font-bold text-red-600 cursor-pointer">এখানে আবেদন করুন</button> অথবা <a href="https://wa.me/8801404660817" target="_blank" class="underline font-bold text-emerald-700">WhatsApp-এ মেসেজ দিন</a>।`;
             }
 
             if (q.includes('স্কুল') || q.includes('কলেজ') || q.includes('মাদ্রাসা') || q.includes('school') || q.includes('শিক্ষা')) {
@@ -730,13 +753,13 @@
                 return `🇧🇩 মহান বিজয় দিবস উপলক্ষে ৩১ ডিসেম্বর ২০২৬ পর্যন্ত যেকোনো সফটওয়্যারে চলছে <strong>৫০% বিশাল ডিসকাউন্ট!</strong> সাথে বাৎসরিক প্যাকেজে সেটআপ ও ট্রেনিং ফ্রি। <button onclick="openDemoModal('বিজয় দিবস ৫০% ডিসকাউন্ট অফার (BIJOY50)')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে বুকিং দিন</button> (কোড: <strong>BIJOY50</strong>)।`;
             }
 
-            return `ধন্যবাদ আপনার প্রশ্নের জন্য! বিজয়ের মাসে আমাদের সব সফটওয়্যারে <strong>৫০% ডিসকাউন্ট</strong> চলছে। বিস্তারিত জানতে <button onclick="openDemoModal('ভিজিটর জিজ্ঞাসা ও ৫০% ছাড় আবেদন')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে আবেদন ফর্মটি পূরণ করুন</button> অথবা কল করুন <strong>+880 1404-660817</strong> নম্বরে।`;
+            return `ধন্যবাদ আপনার বার্তার জন্য! বিজয়ের মাসে আমাদের সব সফটওয়্যারে <strong>৫০% ডিসকাউন্ট</strong> চলছে। বিস্তারিত জানতে <button onclick="openDemoModal('ভিজিটর জিজ্ঞাসা ও ৫০% ছাড় আবেদন')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে আবেদন ফর্মটি পূরণ করুন</button> অথবা সরাসরি <a href="https://wa.me/8801404660817" target="_blank" class="underline font-bold text-emerald-700">WhatsApp-এ কথা বলুন</a> (+880 1404-660817)।`;
         }
 
-        function triggerAIResponse(userText) {
+        function triggerAutoResponse(userText) {
             const typingDiv = document.createElement('div');
             typingDiv.className = "bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 mr-8 text-slate-500 text-xs flex items-center gap-2";
-            typingDiv.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-emerald-600"></i> AI উত্তর তৈরি করছে...';
+            typingDiv.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-emerald-600"></i> উত্তর লেখা হচ্ছে...';
             chatMessagesArea.appendChild(typingDiv);
             chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
 
@@ -744,7 +767,7 @@
                 typingDiv.remove();
                 const replyDiv = document.createElement('div');
                 replyDiv.className = "bg-white border border-emerald-100 rounded-2xl rounded-tl-none p-3 mr-6 text-slate-700 shadow-xs leading-relaxed";
-                replyDiv.innerHTML = `<div class="text-[10px] font-bold text-emerald-700 mb-1 flex items-center gap-1"><i class="fa-solid fa-robot"></i> AI অ্যাসিস্ট্যান্ট</div>` + generateAIReply(userText);
+                replyDiv.innerHTML = `<div class="text-[10px] font-bold text-emerald-700 mb-1 flex items-center gap-1"><i class="fa-solid fa-headset"></i> সাপোর্ট ডেস্ক</div>` + generateAutoReply(userText);
                 chatMessagesArea.appendChild(replyDiv);
                 chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
             }, 600);
