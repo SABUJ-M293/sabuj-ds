@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://sabuj.is-a.software/">
     <meta property="og:title" content="বিজয়ের মাসে যেকোনো সফটওয়্যারে ৫০% ডিসকাউন্ট! | sabuj.is-a.software">
     <meta property="og:description" content="মহান বিজয়ের উল্লাসে আপনার ব্যবসাকে করুন ডিজিটাল। মুদি দোকান POS ও স্কুল সফটওয়্যারে চলছে ৫০% ছাড়!">
-    <meta property="og:image" content="https://sabuj.is-a.software/pos-dashboard.webp">
+    <meta property="og:image" content="https://sabuj.is-a.software/victory-poster.jpg">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -24,7 +24,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Canvas Confetti for Victory Celebration -->
+    <!-- Canvas Confetti -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 
     <!-- Easy Update Config File -->
@@ -44,14 +44,21 @@
         .victory-glow {
             animation: pulseGlow 3s infinite ease-in-out;
         }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: floatSlow 3.5s ease-in-out infinite;
-        }
     </style>
+
+    <!-- Smart Image Fallback Loader (Automatically finds .jpg, .webp, or .png) -->
+    <script>
+        function fixBrokenImage(img, baseName) {
+            const extensions = ['.jpg', '.jpeg', '.webp', '.png'];
+            let currentTry = parseInt(img.getAttribute('data-try') || '0');
+            if (currentTry < extensions.length) {
+                img.setAttribute('data-try', currentTry + 1);
+                img.src = baseName + extensions[currentTry];
+            } else {
+                img.onerror = null;
+            }
+        }
+    </script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
 
@@ -84,10 +91,9 @@
 
                 <!-- Desktop Menu -->
                 <nav class="hidden lg:flex items-center gap-6 font-semibold text-slate-700">
-                    <a href="#victory-offer" class="text-red-600 font-bold hover:text-emerald-700 transition">🇧🇩 বিজয় অফার</a>
+                    <a href="#victory-posters" class="text-red-600 font-bold hover:text-emerald-700 transition">🇧🇩 বিজয় অফার ও প্যাকেজ</a>
                     <a href="#showcase" class="hover:text-emerald-700 transition">লাইভ প্রিভিউ</a>
                     <a href="#products" class="hover:text-purple-700 transition">সফটওয়্যারসমূহ</a>
-                    <a href="#packages" class="hover:text-rose-600 transition">প্যাকেজ</a>
                     <a href="#contact" class="hover:text-indigo-700 transition">যোগাযোগ</a>
                 </nav>
 
@@ -107,10 +113,9 @@
 
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden lg:hidden bg-white/95 border-b border-emerald-100 px-4 pt-2 pb-5 space-y-3">
-            <a href="#victory-offer" class="block py-2 text-red-600 font-bold">🇧🇩 বিজয় অফার (৫০% ছাড়)</a>
+            <a href="#victory-posters" class="block py-2 text-red-600 font-bold">🇧🇩 বিজয় অফার ও প্যাকেজ</a>
             <a href="#showcase" class="block py-2 text-slate-700 font-semibold hover:text-emerald-600">লাইভ প্রিভিউ</a>
             <a href="#products" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">সফটওয়্যারসমূহ</a>
-            <a href="#packages" class="block py-2 text-slate-700 font-semibold hover:text-rose-600">প্যাকেজ</a>
             <a href="#contact" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">যোগাযোগ</a>
             <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট আবেদন')" class="w-full bg-gradient-to-r from-emerald-600 to-red-600 text-white py-2.5 rounded-xl font-bold">
                 ৫০% ছাড়ে ডেমো নিন
@@ -118,56 +123,59 @@
         </div>
     </header>
 
-    <!-- Grand Victory Day Celebration & 50% Discount Banner -->
-    <section id="victory-offer" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-green-900 to-red-950 text-white py-14 lg:py-20 border-b-4 border-red-600">
-        <!-- Decorative Red Sun & Green Flag Glow -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] bg-red-600/35 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -top-20 -left-20 w-80 h-80 bg-emerald-500/25 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-red-500/25 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Featured Promotional Posters Showcase (Your Exact 2 Posters Side-by-Side) -->
+    <section id="victory-posters" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-slate-900 to-red-950 text-white py-14 lg:py-20 border-b-4 border-red-600">
+        <div class="absolute top-1/3 left-1/4 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-96 h-96 bg-red-600/25 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="victory-glow bg-gradient-to-r from-emerald-900/90 via-slate-900/90 to-red-950/90 backdrop-blur-md border-2 border-red-500/60 rounded-3xl p-6 sm:p-10 lg:p-12 text-center relative overflow-hidden">
-                
-                <!-- Top Celebration Pill -->
-                <div class="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide shadow-lg mb-5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide shadow-lg mb-4">
                     <span>🇧🇩</span>
-                    <span id="cfgBadge">১৬ই ডিসেম্বর — মহান বিজয় দিবস উপলক্ষে বিশেষ উল্লাস!</span>
+                    <span id="cfgBadge">১৬ই ডিসেম্বর — মহান বিজয় দিবস উপলক্ষে বিশেষ উল্লাস ও প্যাকেজ অফার!</span>
                     <span>🎉</span>
                 </div>
-
-                <!-- Main Offer Headline -->
-                <h1 class="brand-display-font text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-3">
-                    <span id="cfgOfferTitle">বিজয়ের মাসে যেকোনো সফটওয়্যার কিনলেই পাচ্ছেন</span>
+                <h1 class="brand-display-font text-3xl sm:text-5xl font-extrabold leading-tight mb-3">
+                    বিজয়ের মাসে যেকোনো সফটওয়্যারে <span class="text-amber-300">৫০% বিশাল ডিসকাউন্ট!</span>
                 </h1>
-
-                <!-- Huge 50% Discount Highlight -->
-                <div class="my-4">
-                    <span id="cfgDiscount" class="brand-display-font inline-block text-4xl sm:text-6xl lg:text-7xl font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-red-400 bg-clip-text text-transparent drop-shadow-sm">
-                        ৫০% বিশাল ডিসকাউন্ট!
-                    </span>
-                </div>
-
-                <p id="cfgSubtitle" class="text-base sm:text-xl text-emerald-100 max-w-3xl mx-auto mb-8 leading-relaxed">
-                    মাল্টি-ব্রাঞ্চ মুদি দোকান POS, স্কুল ম্যানেজমেন্ট ও কাস্টম বিজনেস সফটওয়্যারে সীমিত সময়ের জন্য এই বিশেষ ছাড়।
+                <p class="text-emerald-100 text-base sm:text-lg">
+                    নিচের অফার ও প্যাকেজ চার্টটি দেখুন (বড় করে দেখতে যেকোনো পোস্টারের ওপর ক্লিক করুন)
                 </p>
+            </div>
 
-                <!-- Promo Code & Action Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
-                    <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট অফার (কোড: BIJOY50)')" class="w-full sm:w-auto bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-8 py-4 rounded-2xl font-extrabold text-lg sm:text-xl shadow-xl shadow-red-700/40 transition transform hover:scale-105 cursor-pointer flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-crown text-amber-200"></i>
-                        <span id="cfgBtnText">৫০% ছাড়ে এখনই বুকিং দিন</span>
-                    </button>
-
-                    <button onclick="fireVictoryConfetti()" class="w-full sm:w-auto bg-emerald-700/80 hover:bg-emerald-600 border border-emerald-400/50 text-white px-6 py-4 rounded-2xl font-bold text-base transition cursor-pointer flex items-center justify-center gap-2">
-                        🎊 বিজয়ের উল্লাস উদযাপন করুন
-                    </button>
+            <!-- Two Exact Posters Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start max-w-6xl mx-auto">
+                
+                <!-- Poster 1: Victory Day 50% Discount Poster -->
+                <div class="victory-glow bg-white/10 backdrop-blur-md p-3 sm:p-4 rounded-3xl border-2 border-red-500/70 shadow-2xl group">
+                    <div class="relative overflow-hidden rounded-2xl cursor-pointer bg-emerald-950" onclick="openImageModal(document.getElementById('posterImg1').src, 'মহান বিজয় দিবস উপলক্ষে ৫০% বিশাল ডিসকাউন্ট (কোড: BIJOY50)')">
+                        <img id="posterImg1" src="victory-poster.jpg" onerror="fixBrokenImage(this, 'victory-poster')" alt="মহান বিজয় দিবস ৫০% ডিসকাউন্ট পোস্টার" class="w-full h-auto object-contain rounded-2xl group-hover:scale-[1.01] transition duration-300">
+                        <div class="absolute bottom-3 right-3 bg-black/75 text-white text-xs px-3 py-1.5 rounded-full font-semibold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> বড় করে দেখুন
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-2">
+                        <span class="text-sm font-bold text-amber-300">প্রোমো কোড: BIJOY50 (৩১ ডিসেম্বর পর্যন্ত)</span>
+                        <button onclick="openDemoModal('বিজয় দিবস ৫০% ডিসকাউন্ট অফার (BIJOY50)')" class="w-full sm:w-auto bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-5 py-2.5 rounded-xl font-extrabold text-sm transition cursor-pointer shadow-lg">
+                            ৫০% ছাড়ে বুকিং দিন →
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Coupon Code & Validity Box -->
-                <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-black/35 border border-white/15 px-5 py-2.5 rounded-2xl text-xs sm:text-sm text-emerald-200">
-                    <span>প্রোমো কোড: <strong id="cfgPromoCode" class="text-amber-300 text-base tracking-wider bg-white/10 px-2.5 py-0.5 rounded">BIJOY50</strong></span>
-                    <span class="hidden sm:inline">•</span>
-                    <span>অফারের মেয়াদ: <strong id="cfgValidUntil" class="text-white">৩১ ডিসেম্বর ২০২৬ পর্যন্ত</strong></span>
+                <!-- Poster 2: POS & School Packages Price List Poster -->
+                <div class="bg-white/10 backdrop-blur-md p-3 sm:p-4 rounded-3xl border-2 border-emerald-400/60 shadow-2xl group">
+                    <div class="relative overflow-hidden rounded-2xl cursor-pointer bg-slate-900" onclick="openImageModal(document.getElementById('posterImg2').src, 'মুদি দোকান POS ও স্কুল ম্যানেজমেন্ট সফটওয়্যার প্যাকেজ ও মূল্য তালিকা')">
+                        <img id="posterImg2" src="pricing-poster.jpg" onerror="fixBrokenImage(this, 'pricing-poster')" alt="সফটওয়্যার প্যাকেজ ও মূল্য তালিকা পোস্টার" class="w-full h-auto object-contain rounded-2xl group-hover:scale-[1.01] transition duration-300">
+                        <div class="absolute bottom-3 right-3 bg-black/75 text-white text-xs px-3 py-1.5 rounded-full font-semibold">
+                            <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> বড় করে দেখুন
+                        </div>
+                    </div>
+                    <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-2">
+                        <span class="text-sm font-bold text-emerald-300">বাৎসরিক প্যাকেজে ২ মাস ফ্রি + ট্রেনিং ফ্রি!</span>
+                        <button onclick="openDemoModal('প্যাকেজ বুকিং ও ফ্রি ডেমো আবেদন')" class="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 px-5 py-2.5 rounded-xl font-extrabold text-sm transition cursor-pointer shadow-lg">
+                            প্যাকেজ নির্বাচন করুন →
+                        </button>
+                    </div>
                 </div>
 
             </div>
@@ -202,18 +210,13 @@
                         <span class="text-xs text-slate-300 font-medium bg-slate-700/80 px-3 py-0.5 rounded-md">
                             মালিকের একত্রিত ড্যাশবোর্ড (সকল শাখা)
                         </span>
-                        <button onclick="openImageModal('pos-dashboard.webp', 'মালিকের একত্রিত ড্যাশবোর্ড — সকল শাখার ক্রয়-বিক্রয়, ক্যাশ বক্স ও বাকি হিসাব')" class="text-xs text-emerald-300 hover:text-white cursor-pointer">
+                        <button onclick="openImageModal(document.getElementById('dashImg').src, 'মালিকের একত্রিত ড্যাশবোর্ড — সকল শাখার ক্রয়-বিক্রয়, ক্যাশ বক্স ও বাকি হিসাব')" class="text-xs text-emerald-300 hover:text-white cursor-pointer">
                             <i class="fa-solid fa-expand"></i> বড় করুন
                         </button>
                     </div>
 
-                    <div class="relative overflow-hidden bg-slate-100 cursor-pointer" onclick="openImageModal('pos-dashboard.webp', 'মালিকের একত্রিত ড্যাশবোর্ড — সকল শাখার ক্রয়-বিক্রয়, ক্যাশ বক্স ও বাকি হিসাব')">
-                        <img src="pos-dashboard.webp" alt="মুদি দোকান ও মাল্টি-ব্রাঞ্চ POS ড্যাশবোর্ড" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-500">
-                        <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
-                            <span class="opacity-0 group-hover:opacity-100 transition bg-slate-900/85 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
-                                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> ফুল স্ক্রিনে দেখুন
-                            </span>
-                        </div>
+                    <div class="relative overflow-hidden bg-slate-100 cursor-pointer" onclick="openImageModal(document.getElementById('dashImg').src, 'মালিকের একত্রিত ড্যাশবোর্ড — সকল শাখার ক্রয়-বিক্রয়, ক্যাশ বক্স ও বাকি হিসাব')">
+                        <img id="dashImg" src="pos-dashboard.jpg" onerror="fixBrokenImage(this, 'pos-dashboard')" alt="মুদি দোকান ও মাল্টি-ব্রাঞ্চ POS ড্যাশবোর্ড" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-500">
                     </div>
 
                     <div class="p-6 bg-white flex-1 flex flex-col justify-between">
@@ -240,18 +243,13 @@
                         <span class="text-xs text-slate-300 font-medium bg-slate-700/80 px-3 py-0.5 rounded-md">
                             নিরাপদ ইউজার ও ব্রাঞ্চ লগইন প্যানেল
                         </span>
-                        <button onclick="openImageModal('pos-login.webp', 'নিরাপদ লগইন প্যানেল — মালিক, ম্যানেজার ও সেলসম্যান রোল-বেসড অ্যাক্সেস')" class="text-xs text-indigo-300 hover:text-white cursor-pointer">
+                        <button onclick="openImageModal(document.getElementById('loginImg').src, 'নিরাপদ লগইন প্যানেল — মালিক, ম্যানেজার ও সেলসম্যান রোল-বেসড অ্যাক্সেস')" class="text-xs text-indigo-300 hover:text-white cursor-pointer">
                             <i class="fa-solid fa-expand"></i> বড় করুন
                         </button>
                     </div>
 
-                    <div class="relative overflow-hidden bg-slate-100 cursor-pointer" onclick="openImageModal('pos-login.webp', 'নিরাপদ লগইন প্যানেল — মালিক, ম্যানেজার ও সেলসম্যান রোল-বেসড অ্যাক্সেস')">
-                        <img src="pos-login.webp" alt="মুদি দোকান POS সফটওয়্যার লগইন পেজ" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-500">
-                        <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/20 transition flex items-center justify-center">
-                            <span class="opacity-0 group-hover:opacity-100 transition bg-slate-900/85 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
-                                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> ফুল স্ক্রিনে দেখুন
-                            </span>
-                        </div>
+                    <div class="relative overflow-hidden bg-slate-100 cursor-pointer" onclick="openImageModal(document.getElementById('loginImg').src, 'নিরাপদ লগইন প্যানেল — মালিক, ম্যানেজার ও সেলসম্যান রোল-বেসড অ্যাক্সেস')">
+                        <img id="loginImg" src="pos-login.jpg" onerror="fixBrokenImage(this, 'pos-login')" alt="মুদি দোকান POS সফটওয়্যার লগইন পেজ" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-500">
                     </div>
 
                     <div class="p-6 bg-white flex-1 flex flex-col justify-between">
@@ -295,9 +293,9 @@
                 
                 <div class="p-6 flex-1 flex flex-col">
                     <p class="font-bold text-emerald-700 mb-2">
-                        "হিসাবের খাতা বাদ দিন, স্মার্ট POS সফটওয়্যারে আপনার দোকান চালান নির্ভুলভাবে!"
+                        স্টার্টার: ৳৫০০/মাস | গ্রোথ: ৳১,০০০/মাস | প্রো: ৳২,০০০/মাস
                     </p>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-4">
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-3">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
                             <span><strong>বিক্রি ও ভাউচার:</strong> কয়েক সেকেন্ডেই রসিদ তৈরি, ক্যাশ বিক্রি ও সাময়িক বাকি এন্ট্রি।</span>
@@ -308,11 +306,11 @@
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
-                            <span><strong>বাকি খাতা ও কাস্টমার লাইভ হিসাব:</strong> কাস্টমার ও সাপ্লায়ারদের বকেয়া টাকার নিখুঁত হিসাব।</span>
+                            <span><strong>বাকি খাতা ও সাপ্লায়ার লেজার:</strong> কাস্টমার ও সাপ্লায়ারদের বকেয়া টাকার নিখুঁত হিসাব।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
-                            <span><strong>মালিকের পুঁজি ও লাভ-ক্ষতি:</strong> দিন-সপ্তাহ-মাসের লাভ, পুঁজি এবং মূলধনের স্বয়ংক্রিয় রিপোর্ট।</span>
+                            <span><strong>বাৎসরিক প্যাকেজে ২ মাস ফ্রি:</strong> সাথে এককালীন সেটআপ ও ট্রেনিং সম্পূর্ণ ফ্রি।</span>
                         </li>
                     </ul>
 
@@ -320,7 +318,7 @@
                         <button onclick="openDemoModal('মুদি দোকান POS সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
                             ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('মুদি দোকান POS সফটওয়্যারে ৫০% ছাড়ে দাম কত?')" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                        <button onclick="askAIQuestion('মুদি দোকান POS সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
                             AI-কে জিজ্ঞাসা করুন
                         </button>
                     </div>
@@ -340,24 +338,24 @@
                 
                 <div class="p-6 flex-1 flex flex-col">
                     <p class="font-bold text-indigo-700 mb-2">
-                        "শিক্ষা প্রতিষ্ঠানের প্রশাসনিক কাজ ও একাডেমিক ব্যবস্থাপনাকে করুন ডিজিটাল"
+                        বেসিক: ৳১,০০০/মাস | স্ট্যান্ডার্ড: ৳২,০০০/মাস | ক্যাম্পাস প্রো: ৳৩,৫০০/মাস
                     </p>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-4">
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-3">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                            <span><strong>শিক্ষার্থী ও শিক্ষক ডাটাবেস:</strong> সকল শিক্ষার্থী, শিক্ষক ও স্টাফদের প্রোফাইল সংরক্ষণ।</span>
+                            <span><strong>অনলাইন ভর্তি ও বেতন আদায়:</strong> মাসিক বেতন, বকেয়া হিসাব ও ডিজিটাল রসিদ।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                            <span><strong>ডিজিটাল হাজিরা ও SMS অ্যালার্ট:</strong> শিক্ষার্থী উপস্থিত বা অনুপস্থিত থাকলে অভিভাবককে অটো SMS।</span>
+                            <span><strong>দৈনিক হাজিরা ও SMS অ্যালার্ট:</strong> শিক্ষার্থী উপস্থিত/অনুপস্থিত থাকলে অভিভাবককে অটো SMS।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                            <span><strong>ফি কালেকশন ও অ্যাকাউন্টস:</strong> মাসিক বেতন, পরীক্ষার ফি আদায়, রসিদ ও বকেয়ার হিসাব।</span>
+                            <span><strong>অটো রেজাল্ট ও অ্যাডমিট কার্ড:</strong> নম্বর ইনপুট দিলেই মার্কশিট, মেধাতালিকা ও পে-রোল।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                            <span><strong>পরীক্ষা ও রেজাল্ট ম্যানেজমেন্ট:</strong> নম্বর ইনপুট দিলেই অটো মার্কশিট, গ্রেড শিট ও মেধাতালিকা।</span>
+                            <span><strong>পোর্টাল ও ডাইনামিক ওয়েবসাইট:</strong> অভিভাবক, শিক্ষক পোর্টাল, লাইব্রেরি ও ট্রান্সপোর্ট।</span>
                         </li>
                     </ul>
 
@@ -365,7 +363,7 @@
                         <button onclick="openDemoModal('স্কুল ম্যানেজমেন্ট সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
                             ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('স্কুল ম্যানেজমেন্ট সফটওয়্যারের সুবিধা ও ৫০% ছাড় সম্পর্কে জানতে চাই')" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                        <button onclick="askAIQuestion('স্কুল ম্যানেজমেন্ট সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
                             AI-কে জিজ্ঞাসা করুন
                         </button>
                     </div>
@@ -387,7 +385,7 @@
                     <p class="font-bold text-rose-700 mb-2">
                         "আপনার ব্যবসার ধরন যেমন, সফটওয়্যারও হবে ঠিক তেমন—কাস্টমাইজড সলিউশন"
                     </p>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-4">
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-3">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
                             <span><strong>চাহিদা অনুযায়ী মডিউল:</strong> ইনভেন্টরি, প্রোডাকশন ট্র্যাকিং, HR ও পে-রোল বা অ্যাকাউন্টিং।</span>
@@ -417,90 +415,6 @@
                 </div>
             </div>
 
-        </div>
-    </section>
-
-    <!-- Packages / Pricing Section -->
-    <section id="packages" class="py-20 bg-gradient-to-b from-emerald-50/60 via-white to-rose-50/40 border-y border-emerald-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="inline-block py-1 px-3.5 rounded-full bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wider mb-3">
-                    বিজয়ের মাসে ৫০% ডিসকাউন্ট প্যাকেজ
-                </span>
-                <h2 class="brand-display-font text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">আপনার প্রতিষ্ঠানের উপযোগী প্যাকেজ বেছে নিন</h2>
-                <p class="text-slate-600">৩১ ডিসেম্বর ২০২৬-এর মধ্যে বুকিং দিলেই পাচ্ছেন যেকোনো প্যাকেজে ৫০% বিশেষ ছাড়।</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                
-                <!-- Starter Plan -->
-                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">সিঙ্গেল দোকান</span>
-                        <h3 class="brand-display-font text-2xl font-bold text-slate-900 mt-4">স্টার্টার POS প্যাকেজ</h3>
-                        <div class="my-5 pb-5 border-b border-slate-100">
-                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">৫০% বিজয় ডিসকাউন্ট প্রযোজ্য</span>
-                            <span class="text-xs text-slate-500 block mt-2">মাসিক বা এককালীন প্যাকেজ সুবিধা</span>
-                        </div>
-                        <ul class="space-y-3 text-sm text-slate-700 mb-8">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> ১টি দোকানের সম্পূর্ণ হিসাব</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> বিক্রি, বাকি খাতা ও স্টক ম্যানেজমেন্ট</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> দৈনিক লাভ-ক্ষতি ও ক্যাশ বক্স রিপোর্ট</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> মোবাইল ও কম্পিউটার থেকে ব্যবহারযোগ্য</li>
-                        </ul>
-                    </div>
-                    <button onclick="openDemoModal('স্টার্টার POS প্যাকেজ (৫০% বিজয় ছাড়)')" class="w-full py-3 rounded-xl border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-600 hover:text-white font-bold transition cursor-pointer">
-                        ৫০% ছাড়ে মূল্য জানুন
-                    </button>
-                </div>
-
-                <!-- Popular Multi-Branch Plan -->
-                <div class="bg-gradient-to-b from-emerald-950 via-slate-900 to-red-950 text-white rounded-3xl p-8 shadow-2xl relative transform md:-translate-y-3 flex flex-col justify-between border-2 border-red-500/70">
-                    <span class="absolute -top-3.5 right-6 bg-gradient-to-r from-red-600 to-amber-500 text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow">
-                        🇧🇩 বিজয় স্পেশাল (৫০% ছাড়)
-                    </span>
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full">মাল্টি-ব্রাঞ্চ বিজনেস</span>
-                        <h3 class="brand-display-font text-2xl font-bold mt-4">বিজনেস প্রো (মাল্টি-শাখা)</h3>
-                        <div class="my-5 pb-5 border-b border-white/15">
-                            <span class="brand-display-font text-3xl font-extrabold text-amber-300">৫০% ডিসকাউন্ট</span>
-                            <span class="text-xs text-emerald-200 block mt-1">ফ্রি ট্রেনিং ও সেটআপ সাপোর্টসহ</span>
-                        </div>
-                        <ul class="space-y-3 text-sm text-emerald-50 mb-8">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> একাধিক শাখার আলাদা ও একত্রিত হিসাব</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> মালিক, ম্যানেজার ও সেলসম্যান রোল কন্ট্রোল</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> মালিকের পুঁজি, মূলধন ও নিট মুনাফা হিসাব</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> বাংলা ও ইংরেজি ভাষা পরিবর্তনের সুবিধা</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> অগ্রাধিকার ভিত্তিতে কাস্টমার সাপোর্ট</li>
-                        </ul>
-                    </div>
-                    <button onclick="openDemoModal('বিজনেস প্রো মাল্টি-শাখা (৫০% বিজয় ছাড়)')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold transition shadow-lg cursor-pointer">
-                        ৫০% ছাড়ে ডেমো ও অফার নিন
-                    </button>
-                </div>
-
-                <!-- Custom / Enterprise Plan -->
-                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full">কাস্টম ও স্কুল</span>
-                        <h3 class="brand-display-font text-2xl font-bold text-slate-900 mt-4">স্কুল ও কাস্টম ERP</h3>
-                        <div class="my-5 pb-5 border-b border-slate-100">
-                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">৫০% বিজয় ডিসকাউন্ট প্রযোজ্য</span>
-                            <span class="text-xs text-slate-500 block mt-2">আপনার চাহিদা ও ফিচার অনুযায়ী নির্ধারিত</span>
-                        </div>
-                        <ul class="space-y-3 text-sm text-slate-700 mb-8">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-rose-600"></i> আপনার প্রতিষ্ঠানের লোগো ও নামে ব্র্যান্ডিং</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-rose-600"></i> চাহিদা অনুযায়ী নতুন মডিউল সংযোজন</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-rose-600"></i> অটোমেটিক ক্লাউড ব্যাকআপ ও সিকিউরিটি</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-rose-600"></i> লাইফটাইম টেকনিক্যাল সাপোর্ট সুবিধা</li>
-                        </ul>
-                    </div>
-                    <button onclick="openDemoModal('স্কুল ও কাস্টম ERP (৫০% বিজয় ছাড়)')" class="w-full py-3 rounded-xl border-2 border-rose-600 text-rose-700 hover:bg-rose-600 hover:text-white font-bold transition cursor-pointer">
-                        ৫০% ছাড়ে কোটেশন নিন
-                    </button>
-                </div>
-
-            </div>
         </div>
     </section>
 
@@ -557,7 +471,7 @@
                 </div>
             </div>
 
-            <!-- Main Demo Form (Sends Directly to Email) -->
+            <!-- Main Demo Form -->
             <div class="bg-white p-8 sm:p-12">
                 <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-2">৫০% ছাড়ে ডেমো ও বুকিং আবেদন ফর্ম</h3>
                 <p class="text-sm text-slate-500 mb-6">ফর্মটি সাবমিট করলে আপনার আবেদন সরাসরি আমাদের ইমেইলে (<span class="font-semibold text-emerald-700">sabuj@ds.com</span>) চলে যাবে।</p>
@@ -651,11 +565,11 @@
                     <button type="button" onclick="sendQuickAI('৫০% ডিসকাউন্ট অফারটি কীভাবে পাব?')" class="text-[11px] bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2.5 py-1 rounded-full font-semibold cursor-pointer transition">
                         ৫০% ডিসকাউন্ট কীভাবে পাব?
                     </button>
-                    <button type="button" onclick="sendQuickAI('POS সফটওয়্যারের সুবিধা কী কী?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        POS সফটওয়্যার সুবিধা?
+                    <button type="button" onclick="sendQuickAI('POS সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                        POS প্যাকেজ ও দাম?
                     </button>
-                    <button type="button" onclick="sendQuickAI('ফ্রি ডেমো কীভাবে দেখব?')" class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        ফ্রি ডেমো দেখব কীভাবে?
+                    <button type="button" onclick="sendQuickAI('স্কুল সফটওয়্যারের প্যাকেজ ও দাম কত?')" class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                        স্কুল সফটওয়্যার দাম?
                     </button>
                 </div>
             </div>
@@ -683,21 +597,21 @@
     </div>
 
     <!-- Fullscreen Image Preview Modal -->
-    <div id="imageModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="max-w-6xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl relative">
+    <div id="imageModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-5xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl relative">
             <div class="bg-slate-900 text-white px-5 py-3 flex justify-between items-center">
                 <p id="imageModalCaption" class="font-semibold text-sm sm:text-base">সফটওয়্যার প্রিভিউ</p>
                 <button onclick="closeImageModal()" class="text-slate-300 hover:text-white text-2xl cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="p-2 bg-slate-100 max-h-[85vh] overflow-auto">
-                <img id="imageModalSrc" src="" alt="Software Preview" class="w-full h-auto rounded-lg">
+            <div class="p-3 bg-slate-950 max-h-[85vh] overflow-auto flex justify-center">
+                <img id="imageModalSrc" src="" alt="Software Preview" class="max-w-full h-auto rounded-lg">
             </div>
         </div>
     </div>
 
-    <!-- Demo Request Modal (Sends Directly to Email) -->
+    <!-- Demo Request Modal -->
     <div id="demoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border-t-4 border-red-600">
             <button onclick="closeDemoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl cursor-pointer">
@@ -739,28 +653,14 @@
     <script>
         const targetEmailEndpoint = "https://formsubmit.co/ajax/sabuj@ds.com";
 
-        // Load Easy-Update Config from config.js if available
         window.addEventListener('DOMContentLoaded', () => {
-            if (typeof SITE_CONFIG !== 'undefined') {
-                if (!SITE_CONFIG.showCampaignBanner) {
-                    const banner = document.getElementById('victory-offer');
-                    if (banner) banner.style.display = 'none';
-                } else {
-                    if (document.getElementById('cfgBadge')) document.getElementById('cfgBadge').textContent = SITE_CONFIG.badgeText;
-                    if (document.getElementById('topBadgeText')) document.getElementById('topBadgeText').textContent = SITE_CONFIG.badgeText;
-                    if (document.getElementById('cfgOfferTitle')) document.getElementById('cfgOfferTitle').textContent = SITE_CONFIG.offerTitle;
-                    if (document.getElementById('cfgDiscount')) document.getElementById('cfgDiscount').textContent = SITE_CONFIG.discountHighlight;
-                    if (document.getElementById('cfgSubtitle')) document.getElementById('cfgSubtitle').textContent = SITE_CONFIG.offerSubtitle;
-                    if (document.getElementById('cfgBtnText')) document.getElementById('cfgBtnText').textContent = SITE_CONFIG.buttonText;
-                    if (document.getElementById('cfgPromoCode')) document.getElementById('cfgPromoCode').textContent = SITE_CONFIG.promoCode;
-                    if (document.getElementById('cfgValidUntil')) document.getElementById('cfgValidUntil').textContent = SITE_CONFIG.validUntil;
-                }
+            if (typeof SITE_CONFIG !== 'undefined' && document.getElementById('cfgBadge')) {
+                document.getElementById('cfgBadge').textContent = SITE_CONFIG.badgeText;
+                if (document.getElementById('topBadgeText')) document.getElementById('topBadgeText').textContent = SITE_CONFIG.badgeText;
             }
-            // Trigger subtle Red & Green Victory Confetti on page load
             setTimeout(fireVictoryConfetti, 700);
         });
 
-        // Red & Green Victory Confetti Function
         function fireVictoryConfetti() {
             if (typeof confetti === 'function') {
                 confetti({
@@ -772,25 +672,19 @@
             }
         }
 
-        // Mobile menu toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileBtn.addEventListener('click', () => {
             mobileMenu.classList.toggle('hidden');
         });
 
-        // AI Chat Box Controls
         const webChatBox = document.getElementById('webChatBox');
         const chatMessagesArea = document.getElementById('chatMessagesArea');
 
         function toggleWebChat(forceOpen) {
-            if (forceOpen === true) {
-                webChatBox.classList.remove('hidden');
-            } else if (forceOpen === false) {
-                webChatBox.classList.add('hidden');
-            } else {
-                webChatBox.classList.toggle('hidden');
-            }
+            if (forceOpen === true) webChatBox.classList.remove('hidden');
+            else if (forceOpen === false) webChatBox.classList.add('hidden');
+            else webChatBox.classList.toggle('hidden');
         }
 
         function askAIQuestion(questionText) {
@@ -821,24 +715,19 @@
             chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
         }
 
-        // Smart AI Auto-Reply Engine
         function generateAIReply(userText) {
             const q = userText.toLowerCase();
 
-            if (q.includes('৫০') || q.includes('50') || q.includes('অফার') || q.includes('ছাড়') || q.includes('ডিসকাউন্ট') || q.includes('বিজয়') || q.includes('দাম') || q.includes('মূল্য') || q.includes('price')) {
-                return `🇧🇩 মহান বিজয় দিবস উপলক্ষে ৩১ ডিসেম্বর ২০২৬ পর্যন্ত যেকোনো সফটওয়্যারে চলছে <strong>৫০% বিশাল ডিসকাউন্ট!</strong><br>অফারটি পেতে <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট অফার (BIJOY50)')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে ফর্মটি পূরণ করুন</button> (প্রোমো কোড: <strong>BIJOY50</strong>)—আমাদের টিম দ্রুত আপনার সাথে যোগাযোগ করবে।`;
-            }
-
-            if (q.includes('মুদি') || q.includes('দোকান') || q.includes('pos') || q.includes('বাকি') || q.includes('শাখা') || q.includes('স্টক')) {
-                return `আমাদের <strong>মুদি দোকান ও সুপারশপ POS সফটওয়্যারে</strong> থাকছে:<br>• একাধিক শাখার (শাখা ১, শাখা ২) আলাদা ও একত্রিত হিসাব<br>• কাস্টমার বাকি খাতা, ক্যাশ বক্স ও সাপ্লায়ার হিসাব<br>• মালিক, ম্যানেজার ও সেলসম্যান আলাদা লগইন এবং বাংলা/ইংরেজি ভাষা সুবিধা।`;
+            if (q.includes('মুদি') || q.includes('দোকান') || q.includes('pos') || q.includes('বাকি') || q.includes('শাখা')) {
+                return `<strong>মুদি দোকান ও POS প্যাকেজসমূহ:</strong><br>• <strong>স্টার্টার:</strong> ৳৫০০/মাস (বাৎসরিক ৳৫,০০০ — ২ মাস ফ্রি)<br>• <strong>বিজনেস গ্রোথ:</strong> ৳১,০০০/মাস (বাৎসরিক ৳১০,০০০ — ২ মাস ফ্রি)<br>• <strong>মাল্টি-ব্রাঞ্চ প্রো:</strong> ৳২,০০০/মাস (বাৎসরিক ৳২০,০০০ — ২ মাস ফ্রি)<br>🇧🇩 বিজয় অফারে <strong>৫০% ছাড়</strong> পেতে <button onclick="openDemoModal('মুদি দোকান POS প্যাকেজ (৫০% ছাড়)')" class="underline font-bold text-red-600 cursor-pointer">এখানে আবেদন করুন</button>।`;
             }
 
             if (q.includes('স্কুল') || q.includes('কলেজ') || q.includes('মাদ্রাসা') || q.includes('school') || q.includes('শিক্ষা')) {
-                return `আমাদের <strong>স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যারে</strong> শিক্ষার্থীদের ভর্তি, মাসিক বেতন ও রসিদ, ডিজিটাল হাজিরা (অভিভাবকদের SMS অ্যালার্টসহ) এবং অটোমেটিক মার্কশিট ও রেজাল্ট তৈরির সম্পূর্ণ সুবিধা রয়েছে।`;
+                return `<strong>স্কুল ও কলেজ প্যাকেজসমূহ:</strong><br>• <strong>বেসিক (২০০ শিক্ষার্থী):</strong> ৳১,০০০/মাস (বাৎসরিক ৳১০,০০০)<br>• <strong>স্ট্যান্ডার্ড (২০১-৫০০ শিক্ষার্থী):</strong> ৳২,০০০/মাস (বাৎসরিক ৳২০,০০০)<br>• <strong>ক্যাম্পাস প্রো (৫০১-১০০০+):</strong> ৳৩,৫০০/মাস (বাৎসরিক ৳৩৫,০০০)<br>🇧🇩 বিজয় অফারে <strong>৫০% ছাড়</strong> পেতে <button onclick="openDemoModal('স্কুল সফটওয়্যার প্যাকেজ (৫০% ছাড়)')" class="underline font-bold text-red-600 cursor-pointer">এখানে আবেদন করুন</button>।`;
             }
 
-            if (q.includes('ডেমো') || q.includes('demo') || q.includes('দেখব')) {
-                return `আপনি একদম ফ্রিতে লাইভ ডেমো দেখতে পারবেন এবং বুকিং দিলে <strong>৫০% ছাড়</strong> পাবেন! <button onclick="openDemoModal('AI চ্যাট থেকে ফ্রি ডেমো ও ৫০% ছাড় আবেদন')" class="underline font-bold text-emerald-700 cursor-pointer">এই লিংকে ক্লিক করে</button> আপনার নাম ও মোবাইল নম্বর দিন—আবেদনটি সরাসরি আমাদের ইমেইলে চলে যাবে।`;
+            if (q.includes('৫০') || q.includes('50') || q.includes('অফার') || q.includes('ছাড়') || q.includes('ডিসকাউন্ট') || q.includes('বিজয়') || q.includes('দাম') || q.includes('মূল্য')) {
+                return `🇧🇩 মহান বিজয় দিবস উপলক্ষে ৩১ ডিসেম্বর ২০২৬ পর্যন্ত যেকোনো সফটওয়্যারে চলছে <strong>৫০% বিশাল ডিসকাউন্ট!</strong> সাথে বাৎসরিক প্যাকেজে সেটআপ ও ট্রেনিং ফ্রি। <button onclick="openDemoModal('বিজয় দিবস ৫০% ডিসকাউন্ট অফার (BIJOY50)')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে বুকিং দিন</button> (কোড: <strong>BIJOY50</strong>)।`;
             }
 
             return `ধন্যবাদ আপনার প্রশ্নের জন্য! বিজয়ের মাসে আমাদের সব সফটওয়্যারে <strong>৫০% ডিসকাউন্ট</strong> চলছে। বিস্তারিত জানতে <button onclick="openDemoModal('ভিজিটর জিজ্ঞাসা ও ৫০% ছাড় আবেদন')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে আবেদন ফর্মটি পূরণ করুন</button> অথবা কল করুন <strong>+880 1404-660817</strong> নম্বরে।`;
@@ -861,7 +750,6 @@
             }, 600);
         }
 
-        // Send Demo Forms Directly to Email
         async function submitFormToEmail(e, formId, statusId) {
             e.preventDefault();
             const form = document.getElementById(formId);
@@ -901,7 +789,6 @@
             }
         }
 
-        // Image Lightbox Modal controls
         const imageModal = document.getElementById('imageModal');
         const imageModalSrc = document.getElementById('imageModalSrc');
         const imageModalCaption = document.getElementById('imageModalCaption');
@@ -920,7 +807,6 @@
             if (e.target === imageModal) closeImageModal();
         });
 
-        // Demo Modal controls
         const demoModal = document.getElementById('demoModal');
         const modalSubtitle = document.getElementById('modalSubtitle');
         const modalSoftwareInput = document.getElementById('modalSoftwareInput');
