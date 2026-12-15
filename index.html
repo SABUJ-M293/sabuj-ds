@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায় | আধুনিক বিজনেস, স্কুল ও POS সফটওয়্যার</title>
-    <meta name="description" content="মুদি দোকান POS সফটওয়্যার, স্কুল ম্যানেজমেন্ট সফটওয়্যার এবং কাস্টম বিজনেস সফটওয়্যার ডেভেলপমেন্ট — আপনার ব্যবসার ডিজিটাল পার্টনার।">
+    <title>সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায় | বিজয়ের মাসে ৫০% ডিসকাউন্ট!</title>
+    <meta name="description" content="মহান বিজয় দিবস উপলক্ষে যেকোনো বিজনেস, POS ও স্কুল ম্যানেজমেন্ট সফটওয়্যারে ৫০% বিশাল ডিসকাউন্ট!">
 
-    <!-- Facebook & Social Media Marketing Meta Tags (Open Graph) -->
+    <!-- Facebook & Social Media Marketing Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sabuj.is-a.software/">
-    <meta property="og:title" content="সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায় | স্মার্ট POS ও বিজনেস সফটওয়্যার">
-    <meta property="og:description" content="হিসাবের খাতা বাদ দিন! একাধিক শাখার ক্রয়-বিক্রয়, বাকির খাতা, স্টক ও লাভ-ক্ষতির নিখুঁত হিসাব রাখুন স্মার্ট POS সফটওয়্যারে। আজই ফ্রি ডেমোর জন্য আবেদন করুন।">
+    <meta property="og:title" content="বিজয়ের মাসে যেকোনো সফটওয়্যারে ৫০% ডিসকাউন্ট! | sabuj.is-a.software">
+    <meta property="og:description" content="মহান বিজয়ের উল্লাসে আপনার ব্যবসাকে করুন ডিজিটাল। মুদি দোকান POS ও স্কুল সফটওয়্যারে চলছে ৫০% ছাড়!">
     <meta property="og:image" content="https://sabuj.is-a.software/pos-dashboard.webp">
     
     <!-- Tailwind CSS CDN -->
@@ -24,12 +24,25 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Canvas Confetti for Victory Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Easy Update Config File -->
+    <script src="config.js"></script>
+
     <style>
         body {
             font-family: 'Hind Siliguri', sans-serif;
         }
         .brand-display-font {
             font-family: 'Baloo Da 2', 'Hind Siliguri', sans-serif;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 25px rgba(220, 38, 38, 0.45), 0 0 45px rgba(5, 150, 105, 0.35); }
+            50% { box-shadow: 0 0 40px rgba(239, 68, 68, 0.75), 0 0 65px rgba(16, 185, 129, 0.6); }
+        }
+        .victory-glow {
+            animation: pulseGlow 3s infinite ease-in-out;
         }
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
@@ -40,29 +53,30 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-600 selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-700 selection:text-white">
 
-    <!-- Top Promotional Announcement Bar -->
-    <div class="bg-gradient-to-r from-indigo-900 via-purple-900 to-rose-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
-        <span class="inline-flex items-center gap-2">
-            <span class="bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded text-[11px] uppercase">বিশেষ অফার</span>
-            যেকোনো সফটওয়্যার নেওয়ার আগে সম্পূর্ণ ফ্রি লাইভ ডেমো ও পরামর্শ নিন!
-            <button onclick="openDemoModal('বিশেষ অফার ফ্রি ডেমো আবেদন')" class="underline font-bold text-amber-300 hover:text-white ml-1 cursor-pointer">এখনই আবেদন করুন →</button>
+    <!-- Top Victory Flash Bar -->
+    <div id="topPromoBar" class="bg-gradient-to-r from-emerald-900 via-red-700 to-emerald-900 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-semibold shadow-md">
+        <span class="inline-flex flex-wrap items-center justify-center gap-2">
+            <span>🇧🇩</span>
+            <span id="topBadgeText">১৬ই ডিসেম্বর — মহান বিজয় দিবস উপলক্ষে বিশেষ উল্লাস!</span>
+            <span class="bg-amber-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full text-xs">৫০% ছাড় (কোড: BIJOY50)</span>
+            <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট অফার (BIJOY50)')" class="underline font-bold text-amber-200 hover:text-white ml-1 cursor-pointer">অফারটি লুফে নিন →</button>
         </span>
     </div>
 
     <!-- Light Colorful Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-gradient-to-r from-sky-100/95 via-indigo-50/95 to-purple-100/95 backdrop-blur-md border-b border-indigo-200/80 shadow-sm">
+    <header class="sticky top-0 z-40 bg-gradient-to-r from-emerald-50/95 via-white/95 to-rose-50/95 backdrop-blur-md border-b border-emerald-200/80 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-3.5">
                 
                 <!-- Left Highlighted Slogan -->
                 <a href="https://sabuj.is-a.software" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md shadow-indigo-200 shrink-0 group-hover:scale-105 transition">
+                    <div class="w-11 h-11 bg-gradient-to-br from-emerald-600 via-teal-600 to-red-600 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md shrink-0 group-hover:scale-105 transition">
                         <i class="fa-solid fa-laptop-code"></i>
                     </div>
                     <div>
-                        <span class="brand-display-font text-xl sm:text-2xl lg:text-[26px] font-extrabold bg-gradient-to-r from-indigo-700 via-purple-600 to-rose-600 bg-clip-text text-transparent leading-tight block">
+                        <span class="brand-display-font text-xl sm:text-2xl lg:text-[26px] font-extrabold bg-gradient-to-r from-emerald-800 via-red-600 to-indigo-700 bg-clip-text text-transparent leading-tight block">
                             সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায়
                         </span>
                     </div>
@@ -70,7 +84,7 @@
 
                 <!-- Desktop Menu -->
                 <nav class="hidden lg:flex items-center gap-6 font-semibold text-slate-700">
-                    <a href="#home" class="hover:text-indigo-700 transition">হোম</a>
+                    <a href="#victory-offer" class="text-red-600 font-bold hover:text-emerald-700 transition">🇧🇩 বিজয় অফার</a>
                     <a href="#showcase" class="hover:text-emerald-700 transition">লাইভ প্রিভিউ</a>
                     <a href="#products" class="hover:text-purple-700 transition">সফটওয়্যারসমূহ</a>
                     <a href="#packages" class="hover:text-rose-600 transition">প্যাকেজ</a>
@@ -79,111 +93,81 @@
 
                 <!-- CTA Button -->
                 <div class="hidden md:flex items-center gap-3">
-                    <button onclick="openDemoModal('সাধারণ ডেমো আবেদন')" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-5 py-2.5 rounded-xl font-semibold transition shadow-md shadow-indigo-200 cursor-pointer flex items-center gap-2">
-                        <i class="fa-solid fa-rocket"></i> ফ্রি ডেমো আবেদন
+                    <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট আবেদন')" class="bg-gradient-to-r from-emerald-600 to-red-600 hover:from-emerald-700 hover:to-red-700 text-white px-5 py-2.5 rounded-xl font-bold transition shadow-md cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-gift"></i> ৫০% ছাড়ে ডেমো নিন
                     </button>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="lg:hidden text-indigo-800 text-2xl focus:outline-none">
+                <button id="mobile-menu-btn" class="lg:hidden text-emerald-900 text-2xl focus:outline-none">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 border-b border-indigo-100 px-4 pt-2 pb-5 space-y-3">
-            <a href="#home" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">হোম</a>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 border-b border-emerald-100 px-4 pt-2 pb-5 space-y-3">
+            <a href="#victory-offer" class="block py-2 text-red-600 font-bold">🇧🇩 বিজয় অফার (৫০% ছাড়)</a>
             <a href="#showcase" class="block py-2 text-slate-700 font-semibold hover:text-emerald-600">লাইভ প্রিভিউ</a>
             <a href="#products" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">সফটওয়্যারসমূহ</a>
             <a href="#packages" class="block py-2 text-slate-700 font-semibold hover:text-rose-600">প্যাকেজ</a>
             <a href="#contact" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">যোগাযোগ</a>
-            <button onclick="openDemoModal('সাধারণ ডেমো আবেদন')" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-2.5 rounded-xl font-semibold">
-                ফ্রি ডেমো আবেদন
+            <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট আবেদন')" class="w-full bg-gradient-to-r from-emerald-600 to-red-600 text-white py-2.5 rounded-xl font-bold">
+                ৫০% ছাড়ে ডেমো নিন
             </button>
         </div>
     </header>
 
-    <!-- Premium Glamorous Hero Section -->
-    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950 text-white py-16 lg:py-24">
-        <!-- Ambient Glow Effects -->
-        <div class="absolute -top-24 left-1/4 w-[500px] h-[500px] bg-purple-600/25 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 right-1/4 w-[500px] h-[500px] bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/2 left-10 w-64 h-64 bg-pink-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Grand Victory Day Celebration & 50% Discount Banner -->
+    <section id="victory-offer" class="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-green-900 to-red-950 text-white py-14 lg:py-20 border-b-4 border-red-600">
+        <!-- Decorative Red Sun & Green Flag Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] bg-red-600/35 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-20 -left-20 w-80 h-80 bg-emerald-500/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-red-500/25 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="victory-glow bg-gradient-to-r from-emerald-900/90 via-slate-900/90 to-red-950/90 backdrop-blur-md border-2 border-red-500/60 rounded-3xl p-6 sm:p-10 lg:p-12 text-center relative overflow-hidden">
                 
-                <!-- Left Hero Content -->
-                <div class="lg:col-span-7 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white/10 border border-indigo-400/30 text-amber-300 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                        sabuj.is-a.software — ডিজিটাল বিজনেস ও সফটওয়্যার সলিউশন
-                    </div>
-                    
-                    <h1 class="brand-display-font text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.18] mb-6">
-                        হিসাবের খাতা বাদ দিন, স্মার্ট সফটওয়্যারে ব্যবসাকে করুন 
-                        <span class="bg-gradient-to-r from-amber-300 via-pink-400 to-cyan-300 bg-clip-text text-transparent">
-                            সুপারফাস্ট ও লাভজনক
-                        </span>
-                    </h1>
-                    
-                    <p class="text-base sm:text-lg text-indigo-100/90 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        মাল্টি-ব্রাঞ্চ <span class="text-emerald-300 font-semibold">মুদি দোকান ও সুপারশপ POS</span>, <span class="text-sky-300 font-semibold">স্কুল ম্যানেজমেন্ট</span> এবং আপনার চাহিদা অনুযায়ী <span class="text-amber-300 font-semibold">কাস্টম সফটওয়্যার</span>—সহজ বাংলা ও ইংরেজি ইন্টারফেসে এখন এক জায়গায়।
-                    </p>
-                    
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
-                        <button onclick="openDemoModal('ফ্রি লাইভ ডেমো আবেদন')" class="w-full sm:w-auto bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-slate-950 px-8 py-4 rounded-2xl font-extrabold text-lg transition shadow-xl shadow-emerald-600/30 flex items-center justify-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-play-circle text-xl"></i> ফ্রি ডেমোর জন্য আবেদন করুন
-                        </button>
-                        <button onclick="toggleWebChat(true)" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/25 text-white px-7 py-4 rounded-2xl font-bold text-lg transition flex items-center justify-center gap-2 cursor-pointer backdrop-blur-md">
-                            <i class="fa-solid fa-robot text-amber-300 text-xl"></i> AI অ্যাসিস্ট্যান্টকে প্রশ্ন করুন
-                        </button>
-                    </div>
-
-                    <!-- Trust Badges -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
-                        <div>
-                            <p class="brand-display-font text-2xl sm:text-3xl font-extrabold text-emerald-400">১০০%</p>
-                            <p class="text-xs text-indigo-200">ক্লাউড ডাটা সুরক্ষা</p>
-                        </div>
-                        <div>
-                            <p class="brand-display-font text-2xl sm:text-3xl font-extrabold text-amber-300">বাংলা + EN</p>
-                            <p class="text-xs text-indigo-200">দ্বৈত ভাষা সাপোর্ট</p>
-                        </div>
-                        <div>
-                            <p class="brand-display-font text-2xl sm:text-3xl font-extrabold text-pink-400">২৪/৭</p>
-                            <p class="text-xs text-indigo-200">অনলাইন ও AI সাপোর্ট</p>
-                        </div>
-                    </div>
+                <!-- Top Celebration Pill -->
+                <div class="inline-flex items-center gap-2 bg-red-600 text-white px-5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide shadow-lg mb-5">
+                    <span>🇧🇩</span>
+                    <span id="cfgBadge">১৬ই ডিসেম্বর — মহান বিজয় দিবস উপলক্ষে বিশেষ উল্লাস!</span>
+                    <span>🎉</span>
                 </div>
 
-                <!-- Right Hero Floating Preview Card -->
-                <div class="lg:col-span-5">
-                    <div class="relative animate-float">
-                        <div class="absolute -inset-1 bg-gradient-to-r from-pink-500 via-purple-500 to-emerald-500 rounded-2xl blur opacity-45"></div>
-                        <div class="relative bg-slate-900 rounded-2xl border border-white/15 overflow-hidden shadow-2xl">
-                            <div class="bg-slate-800/90 px-4 py-2.5 flex items-center justify-between border-b border-white/10">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                                </div>
-                                <span class="text-[11px] text-slate-300 font-medium">লাইভ মাল্টি-ব্রাঞ্চ POS ড্যাশবোর্ড</span>
-                                <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full font-bold">LIVE</span>
-                            </div>
-                            <img src="pos-dashboard.webp" alt="POS Software Live Preview" class="w-full h-auto object-cover cursor-pointer" onclick="openImageModal('pos-dashboard.webp', 'মালিকের একত্রিত ড্যাশবোর্ড — সকল শাখার ক্রয়-বিক্রয়, ক্যাশ বক্স ও বাকি হিসাব')">
-                            <div class="p-4 bg-slate-900/95 flex items-center justify-between">
-                                <div>
-                                    <p class="text-sm font-bold text-white">সাধারণ জেনারেল স্টোর — মাল্টি-শাখা ভার্সন</p>
-                                    <p class="text-xs text-slate-400">বিক্রি, বাকি খাতা, ক্যাশ বক্স ও লাভ-ক্ষতি এক ক্লিকে</p>
-                                </div>
-                                <a href="#showcase" class="text-xs bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg font-semibold transition shrink-0">
-                                    সব স্ক্রিন দেখুন
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+                <!-- Main Offer Headline -->
+                <h1 class="brand-display-font text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-3">
+                    <span id="cfgOfferTitle">বিজয়ের মাসে যেকোনো সফটওয়্যার কিনলেই পাচ্ছেন</span>
+                </h1>
+
+                <!-- Huge 50% Discount Highlight -->
+                <div class="my-4">
+                    <span id="cfgDiscount" class="brand-display-font inline-block text-4xl sm:text-6xl lg:text-7xl font-black bg-gradient-to-r from-amber-300 via-yellow-200 to-red-400 bg-clip-text text-transparent drop-shadow-sm">
+                        ৫০% বিশাল ডিসকাউন্ট!
+                    </span>
+                </div>
+
+                <p id="cfgSubtitle" class="text-base sm:text-xl text-emerald-100 max-w-3xl mx-auto mb-8 leading-relaxed">
+                    মাল্টি-ব্রাঞ্চ মুদি দোকান POS, স্কুল ম্যানেজমেন্ট ও কাস্টম বিজনেস সফটওয়্যারে সীমিত সময়ের জন্য এই বিশেষ ছাড়।
+                </p>
+
+                <!-- Promo Code & Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+                    <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট অফার (কোড: BIJOY50)')" class="w-full sm:w-auto bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white px-8 py-4 rounded-2xl font-extrabold text-lg sm:text-xl shadow-xl shadow-red-700/40 transition transform hover:scale-105 cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-crown text-amber-200"></i>
+                        <span id="cfgBtnText">৫০% ছাড়ে এখনই বুকিং দিন</span>
+                    </button>
+
+                    <button onclick="fireVictoryConfetti()" class="w-full sm:w-auto bg-emerald-700/80 hover:bg-emerald-600 border border-emerald-400/50 text-white px-6 py-4 rounded-2xl font-bold text-base transition cursor-pointer flex items-center justify-center gap-2">
+                        🎊 বিজয়ের উল্লাস উদযাপন করুন
+                    </button>
+                </div>
+
+                <!-- Coupon Code & Validity Box -->
+                <div class="inline-flex flex-wrap items-center justify-center gap-3 bg-black/35 border border-white/15 px-5 py-2.5 rounded-2xl text-xs sm:text-sm text-emerald-200">
+                    <span>প্রোমো কোড: <strong id="cfgPromoCode" class="text-amber-300 text-base tracking-wider bg-white/10 px-2.5 py-0.5 rounded">BIJOY50</strong></span>
+                    <span class="hidden sm:inline">•</span>
+                    <span>অফারের মেয়াদ: <strong id="cfgValidUntil" class="text-white">৩১ ডিসেম্বর ২০২৬ পর্যন্ত</strong></span>
                 </div>
 
             </div>
@@ -284,21 +268,14 @@
                 </div>
 
             </div>
-
-            <!-- Action Bar Below Screenshots -->
-            <div class="mt-12 text-center">
-                <button onclick="openDemoModal('মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার')" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white px-8 py-3.5 rounded-xl font-bold text-lg shadow-lg shadow-emerald-200 transition cursor-pointer inline-flex items-center gap-2">
-                    <i class="fa-solid fa-envelope-open-text"></i> এই সফটওয়্যারটির লাইভ ডেমো ও মূল্য জানতে আবেদন করুন
-                </button>
-            </div>
         </div>
     </section>
 
     <!-- Products / Software Showcase Section -->
     <section id="products" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
-            <h2 class="brand-display-font text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 bg-clip-text text-transparent mb-4">
-                আমাদের জনপ্রিয় সফটওয়্যার সলিউশনসমূহ
+            <h2 class="brand-display-font text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-emerald-700 via-red-600 to-indigo-700 bg-clip-text text-transparent mb-4">
+                আমাদের জনপ্রিয় সফটওয়্যার সলিউশনসমূহ (৫০% বিজয় ছাড় চলছে!)
             </h2>
             <p class="text-lg text-slate-600">আপনার প্রতিষ্ঠানের দৈনন্দিন হিসাব-নিকাশ ও ব্যবস্থাপনাকে সহজ করতে বেছে নিন সেরা সফটওয়্যারটি।</p>
         </div>
@@ -306,7 +283,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
             <!-- Product 1: Grocery Shop POS -->
-            <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
+            <div class="bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden relative">
+                <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">৫০% ছাড়</span>
                 <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white">
                     <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-store"></i>
@@ -319,15 +297,10 @@
                     <p class="font-bold text-emerald-700 mb-2">
                         "হিসাবের খাতা বাদ দিন, স্মার্ট POS সফটওয়্যারে আপনার দোকান চালান নির্ভুলভাবে!"
                     </p>
-                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">
-                        দৈনন্দিন কেনাবেচা, বাকির খাতা আর স্টকের হিসাব রাখুন এক ক্লিকে। একাধিক শাখা নিয়ন্ত্রণ থেকে শুরু করে দৈনিক লাভ-ক্ষতি ও পুঁজির নিখুঁত রিপোর্ট—সবকিছুই এখন আপনার হাতের মুঠোয়।
-                    </p>
-
-                    <h4 class="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wide">মূল ফিচারসমূহ:</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-4">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
-                            <span><strong>বিক্রি ও ভাউচার:</strong> কয়েক সেকেন্ডেই কাস্টমারের রসিদ তৈরি, ক্যাশ বিক্রি ও সাময়িক বাকি এন্ট্রি।</span>
+                            <span><strong>বিক্রি ও ভাউচার:</strong> কয়েক সেকেন্ডেই রসিদ তৈরি, ক্যাশ বিক্রি ও সাময়িক বাকি এন্ট্রি।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
@@ -341,17 +314,13 @@
                             <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
                             <span><strong>মালিকের পুঁজি ও লাভ-ক্ষতি:</strong> দিন-সপ্তাহ-মাসের লাভ, পুঁজি এবং মূলধনের স্বয়ংক্রিয় রিপোর্ট।</span>
                         </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
-                            <span><strong>বাংলা ও ইংরেজি ভাষা:</strong> এক ক্লিকে সম্পূর্ণ সফটওয়্যার বাংলা বা ইংরেজিতে চালানোর সুবিধা।</span>
-                        </li>
                     </ul>
 
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
-                        <button onclick="openDemoModal('মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
-                            ডেমো আবেদন করুন
+                        <button onclick="openDemoModal('মুদি দোকান POS সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
+                            ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('মুদি দোকান POS সফটওয়্যারের দাম ও সুবিধা কী কী?')" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                        <button onclick="askAIQuestion('মুদি দোকান POS সফটওয়্যারে ৫০% ছাড়ে দাম কত?')" class="border border-slate-300 hover:border-emerald-600 hover:text-emerald-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
                             AI-কে জিজ্ঞাসা করুন
                         </button>
                     </div>
@@ -359,7 +328,8 @@
             </div>
 
             <!-- Product 2: School Management Software -->
-            <div class="bg-white rounded-2xl border border-indigo-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
+            <div class="bg-white rounded-2xl border border-indigo-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden relative">
+                <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">৫০% ছাড়</span>
                 <div class="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 text-white">
                     <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-graduation-cap"></i>
@@ -372,15 +342,10 @@
                     <p class="font-bold text-indigo-700 mb-2">
                         "শিক্ষা প্রতিষ্ঠানের প্রশাসনিক কাজ ও একাডেমিক ব্যবস্থাপনাকে করুন ডিজিটাল"
                     </p>
-                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">
-                        শিক্ষার্থীদের ভর্তি, বেতন আদায়, হাজিরা থেকে শুরু করে পরীক্ষার ফলাফল তৈরি—সব কাজ সহজে সামলান। এটি শিক্ষক, শিক্ষার্থী ও অভিভাবকদের একই প্ল্যাটফর্মে যুক্ত করে প্রশাসনিক স্বচ্ছতা নিশ্চিত করে।
-                    </p>
-
-                    <h4 class="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wide">মূল ফিচারসমূহ:</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-4">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                            <span><strong>শিক্ষার্থী ও শিক্ষক ডাটাবেস:</strong> সকল শিক্ষার্থী, শিক্ষক ও স্টাফদের প্রোফাইল নিরাপদে সংরক্ষণ।</span>
+                            <span><strong>শিক্ষার্থী ও শিক্ষক ডাটাবেস:</strong> সকল শিক্ষার্থী, শিক্ষক ও স্টাফদের প্রোফাইল সংরক্ষণ।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
@@ -394,17 +359,13 @@
                             <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
                             <span><strong>পরীক্ষা ও রেজাল্ট ম্যানেজমেন্ট:</strong> নম্বর ইনপুট দিলেই অটো মার্কশিট, গ্রেড শিট ও মেধাতালিকা।</span>
                         </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-indigo-600 mt-1"></i>
-                            <span><strong>রুটিন ও নোটিশ বোর্ড:</strong> অনলাইনে ক্লাস রুটিন ও জরুরি নোটিশ প্রকাশের সুবিধা।</span>
-                        </li>
                     </ul>
 
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
-                        <button onclick="openDemoModal('স্কুল ও শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট সফটওয়্যার')" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
-                            ডেমো আবেদন করুন
+                        <button onclick="openDemoModal('স্কুল ম্যানেজমেন্ট সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
+                            ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('স্কুল ম্যানেজমেন্ট সফটওয়্যারে কী কী সুবিধা রয়েছে?')" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                        <button onclick="askAIQuestion('স্কুল ম্যানেজমেন্ট সফটওয়্যারের সুবিধা ও ৫০% ছাড় সম্পর্কে জানতে চাই')" class="border border-slate-300 hover:border-indigo-600 hover:text-indigo-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
                             AI-কে জিজ্ঞাসা করুন
                         </button>
                     </div>
@@ -412,7 +373,8 @@
             </div>
 
             <!-- Product 3: Custom Business Software -->
-            <div class="bg-white rounded-2xl border border-rose-100 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden">
+            <div class="bg-white rounded-2xl border border-rose-200 shadow-sm hover:shadow-xl transition duration-300 flex flex-col overflow-hidden relative">
+                <span class="absolute top-4 right-4 bg-red-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow">৫০% ছাড়</span>
                 <div class="bg-gradient-to-r from-rose-600 to-orange-600 p-6 text-white">
                     <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center text-2xl mb-4">
                         <i class="fa-solid fa-gears"></i>
@@ -425,15 +387,10 @@
                     <p class="font-bold text-rose-700 mb-2">
                         "আপনার ব্যবসার ধরন যেমন, সফটওয়্যারও হবে ঠিক তেমন—কাস্টমাইজড সলিউশন"
                     </p>
-                    <p class="text-slate-600 text-sm mb-6 leading-relaxed">
-                        গার্মেন্টস, ফ্যাক্টরি, ডিস্ট্রিবিউশন হাউস, হাসপাতাল কিংবা কর্পোরেট অফিস—আপনার ব্যবসার প্রতিটি ধাপকে স্বয়ংক্রিয় করতে আমরা তৈরি করি সম্পূর্ণ কাস্টমাইজড ওয়েব ও ডেস্কটপ সফটওয়্যার।
-                    </p>
-
-                    <h4 class="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wide">মূল ফিচারসমূহ:</h4>
-                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
+                    <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1 mt-4">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
-                            <span><strong>চাহিদা অনুযায়ী মডিউল:</strong> ইনভেন্টরি, প্রোডাকশন ট্র্যাকিং, HR ও পে-রোল বা অ্যাকাউন্টিং মডিউল।</span>
+                            <span><strong>চাহিদা অনুযায়ী মডিউল:</strong> ইনভেন্টরি, প্রোডাকশন ট্র্যাকিং, HR ও পে-রোল বা অ্যাকাউন্টিং।</span>
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
@@ -445,19 +402,15 @@
                         </li>
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
-                            <span><strong>কাস্টম রিপোর্টিং:</strong> ব্যবসার অগ্রগতি বুঝতে গ্রাফ ও চার্টের মাধ্যমে রিয়েল-টাইম রিপোর্ট।</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-rose-600 mt-1"></i>
                             <span><strong>ডেডিকেটেড সাপোর্ট:</strong> ব্যবসা বড় হওয়ার সাথে সাথে নতুন ফিচার আপগ্রেড করার সুবিধা।</span>
                         </li>
                     </ul>
 
                     <div class="grid grid-cols-2 gap-3 pt-4 border-t border-slate-100">
-                        <button onclick="openDemoModal('কাস্টম বিজনেস ও ERP সফটওয়্যার')" class="bg-rose-600 hover:bg-rose-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
-                            ডেমো আবেদন করুন
+                        <button onclick="openDemoModal('কাস্টম বিজনেস সফটওয়্যার (৫০% বিজয় ছাড়)')" class="bg-rose-600 hover:bg-rose-700 text-white py-2.5 px-4 rounded-lg font-semibold text-sm transition cursor-pointer">
+                            ৫০% ছাড়ে আবেদন
                         </button>
-                        <button onclick="askAIQuestion('কাস্টম সফটওয়্যার বানাতে কত দিন সময় ও খরচ লাগে?')" class="border border-slate-300 hover:border-rose-600 hover:text-rose-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
+                        <button onclick="askAIQuestion('কাস্টম সফটওয়্যার বানাতে কত খরচ ও সময় লাগে?')" class="border border-slate-300 hover:border-rose-600 hover:text-rose-600 text-slate-700 py-2.5 px-4 rounded-lg font-semibold text-sm text-center transition cursor-pointer">
                             AI-কে জিজ্ঞাসা করুন
                         </button>
                     </div>
@@ -467,15 +420,15 @@
         </div>
     </section>
 
-    <!-- Packages / Pricing Section (Great for Ad Landing Page Conversions) -->
-    <section id="packages" class="py-20 bg-gradient-to-b from-indigo-50/70 via-purple-50/40 to-white border-y border-indigo-100">
+    <!-- Packages / Pricing Section -->
+    <section id="packages" class="py-20 bg-gradient-to-b from-emerald-50/60 via-white to-rose-50/40 border-y border-emerald-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="inline-block py-1 px-3.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold uppercase tracking-wider mb-3">
-                    সাশ্রয়ী ও স্বচ্ছ প্যাকেজ
+                <span class="inline-block py-1 px-3.5 rounded-full bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wider mb-3">
+                    বিজয়ের মাসে ৫০% ডিসকাউন্ট প্যাকেজ
                 </span>
                 <h2 class="brand-display-font text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">আপনার প্রতিষ্ঠানের উপযোগী প্যাকেজ বেছে নিন</h2>
-                <p class="text-slate-600">মাসিক অথবা লাইফটাইম (এককালীন)—আপনার সুবিধা অনুযায়ী যেকোনো প্যাকেজে সফটওয়্যার নিতে পারবেন।</p>
+                <p class="text-slate-600">৩১ ডিসেম্বর ২০২৬-এর মধ্যে বুকিং দিলেই পাচ্ছেন যেকোনো প্যাকেজে ৫০% বিশেষ ছাড়।</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -485,10 +438,9 @@
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">সিঙ্গেল দোকান</span>
                         <h3 class="brand-display-font text-2xl font-bold text-slate-900 mt-4">স্টার্টার POS প্যাকেজ</h3>
-                        <p class="text-sm text-slate-500 mt-1">ছোট ও মাঝারি মুদি, স্টেশনারি বা রিটেইল দোকানের জন্য</p>
-                        <div class="my-6 pb-6 border-b border-slate-100">
-                            <span class="brand-display-font text-4xl font-extrabold text-slate-900">সাশ্রয়ী মূল্য</span>
-                            <span class="text-xs text-slate-500 block mt-1">মাসিক বা এককালীন প্যাকেজ সুবিধা</span>
+                        <div class="my-5 pb-5 border-b border-slate-100">
+                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">৫০% বিজয় ডিসকাউন্ট প্রযোজ্য</span>
+                            <span class="text-xs text-slate-500 block mt-2">মাসিক বা এককালীন প্যাকেজ সুবিধা</span>
                         </div>
                         <ul class="space-y-3 text-sm text-slate-700 mb-8">
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> ১টি দোকানের সম্পূর্ণ হিসাব</li>
@@ -497,25 +449,24 @@
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-600"></i> মোবাইল ও কম্পিউটার থেকে ব্যবহারযোগ্য</li>
                         </ul>
                     </div>
-                    <button onclick="openDemoModal('স্টার্টার POS প্যাকেজ (সিঙ্গেল দোকান)')" class="w-full py-3 rounded-xl border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-600 hover:text-white font-bold transition cursor-pointer">
-                        প্যাকেজের মূল্য জানুন
+                    <button onclick="openDemoModal('স্টার্টার POS প্যাকেজ (৫০% বিজয় ছাড়)')" class="w-full py-3 rounded-xl border-2 border-emerald-600 text-emerald-700 hover:bg-emerald-600 hover:text-white font-bold transition cursor-pointer">
+                        ৫০% ছাড়ে মূল্য জানুন
                     </button>
                 </div>
 
                 <!-- Popular Multi-Branch Plan -->
-                <div class="bg-gradient-to-b from-indigo-900 to-purple-950 text-white rounded-3xl p-8 shadow-2xl relative transform md:-translate-y-3 flex flex-col justify-between border-2 border-amber-400/60">
-                    <span class="absolute -top-3.5 right-6 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-extrabold px-3.5 py-1 rounded-full shadow">
-                        সবচেয়ে জনপ্রিয়
+                <div class="bg-gradient-to-b from-emerald-950 via-slate-900 to-red-950 text-white rounded-3xl p-8 shadow-2xl relative transform md:-translate-y-3 flex flex-col justify-between border-2 border-red-500/70">
+                    <span class="absolute -top-3.5 right-6 bg-gradient-to-r from-red-600 to-amber-500 text-white text-xs font-extrabold px-3.5 py-1 rounded-full shadow">
+                        🇧🇩 বিজয় স্পেশাল (৫০% ছাড়)
                     </span>
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full">মাল্টি-ব্রাঞ্চ বিজনেস</span>
                         <h3 class="brand-display-font text-2xl font-bold mt-4">বিজনেস প্রো (মাল্টি-শাখা)</h3>
-                        <p class="text-sm text-indigo-200 mt-1">একাধিক শাখা, সুপারশপ ও পাইকারি ব্যবসার জন্য</p>
-                        <div class="my-6 pb-6 border-b border-white/15">
-                            <span class="brand-display-font text-4xl font-extrabold text-amber-300">বিশেষ ডিসকাউন্ট</span>
-                            <span class="text-xs text-indigo-200 block mt-1">ফ্রি ট্রেনিং ও সেটআপ সাপোর্টসহ</span>
+                        <div class="my-5 pb-5 border-b border-white/15">
+                            <span class="brand-display-font text-3xl font-extrabold text-amber-300">৫০% ডিসকাউন্ট</span>
+                            <span class="text-xs text-emerald-200 block mt-1">ফ্রি ট্রেনিং ও সেটআপ সাপোর্টসহ</span>
                         </div>
-                        <ul class="space-y-3 text-sm text-indigo-100 mb-8">
+                        <ul class="space-y-3 text-sm text-emerald-50 mb-8">
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> একাধিক শাখার আলাদা ও একত্রিত হিসাব</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> মালিক, ম্যানেজার ও সেলসম্যান রোল কন্ট্রোল</li>
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> মালিকের পুঁজি, মূলধন ও নিট মুনাফা হিসাব</li>
@@ -523,8 +474,8 @@
                             <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amber-400"></i> অগ্রাধিকার ভিত্তিতে কাস্টমার সাপোর্ট</li>
                         </ul>
                     </div>
-                    <button onclick="openDemoModal('বিজনেস প্রো (মাল্টি-শাখা POS প্যাকেজ)')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-slate-950 font-extrabold transition shadow-lg cursor-pointer">
-                        ফ্রি ডেমো ও অফার নিন
+                    <button onclick="openDemoModal('বিজনেস প্রো মাল্টি-শাখা (৫০% বিজয় ছাড়)')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 hover:from-red-500 hover:to-amber-400 text-white font-extrabold transition shadow-lg cursor-pointer">
+                        ৫০% ছাড়ে ডেমো ও অফার নিন
                     </button>
                 </div>
 
@@ -533,10 +484,9 @@
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full">কাস্টম ও স্কুল</span>
                         <h3 class="brand-display-font text-2xl font-bold text-slate-900 mt-4">স্কুল ও কাস্টম ERP</h3>
-                        <p class="text-sm text-slate-500 mt-1">শিক্ষা প্রতিষ্ঠান, গার্মেন্টস ও কর্পোরেট প্রতিষ্ঠানের জন্য</p>
-                        <div class="my-6 pb-6 border-b border-slate-100">
-                            <span class="brand-display-font text-4xl font-extrabold text-slate-900">কাস্টম কোটেশন</span>
-                            <span class="text-xs text-slate-500 block mt-1">আপনার চাহিদা ও ফিচার অনুযায়ী নির্ধারিত</span>
+                        <div class="my-5 pb-5 border-b border-slate-100">
+                            <span class="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">৫০% বিজয় ডিসকাউন্ট প্রযোজ্য</span>
+                            <span class="text-xs text-slate-500 block mt-2">আপনার চাহিদা ও ফিচার অনুযায়ী নির্ধারিত</span>
                         </div>
                         <ul class="space-y-3 text-sm text-slate-700 mb-8">
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-rose-600"></i> আপনার প্রতিষ্ঠানের লোগো ও নামে ব্র্যান্ডিং</li>
@@ -545,8 +495,8 @@
                             <li class="flex items-center gap-2"><i class="fa-solid fa-check text-rose-600"></i> লাইফটাইম টেকনিক্যাল সাপোর্ট সুবিধা</li>
                         </ul>
                     </div>
-                    <button onclick="openDemoModal('স্কুল ও কাস্টম ERP সফটওয়্যার কোটেশন')" class="w-full py-3 rounded-xl border-2 border-rose-600 text-rose-700 hover:bg-rose-600 hover:text-white font-bold transition cursor-pointer">
-                        কোটেশনের জন্য আবেদন করুন
+                    <button onclick="openDemoModal('স্কুল ও কাস্টম ERP (৫০% বিজয় ছাড়)')" class="w-full py-3 rounded-xl border-2 border-rose-600 text-rose-700 hover:bg-rose-600 hover:text-white font-bold transition cursor-pointer">
+                        ৫০% ছাড়ে কোটেশন নিন
                     </button>
                 </div>
 
@@ -556,24 +506,25 @@
 
     <!-- Contact & Direct Email Demo Application Section -->
     <section id="contact" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-gradient-to-br from-indigo-950 via-purple-950 to-slate-900 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-2">
+        <div class="bg-gradient-to-br from-emerald-950 via-slate-900 to-red-950 rounded-3xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-2">
             
             <!-- Contact Info -->
             <div class="p-8 sm:p-12 text-white flex flex-col justify-between">
                 <div>
-                    <h2 class="brand-display-font text-3xl font-bold mb-4">আপনার ব্যবসার জন্য সফটওয়্যার প্রয়োজন?</h2>
-                    <p class="text-indigo-200 mb-8 leading-relaxed">
-                        ডানপাশের ফর্মটি পূরণ করে ডেমোর জন্য আবেদন করুন অথবা নিচের AI অ্যাসিস্ট্যান্ট বক্সে সরাসরি আপনার প্রশ্ন লিখুন—তাৎক্ষণিক AI উত্তর পাবেন এবং আপনার বার্তা আমাদের ইমেইলেও পৌঁছে যাবে।
+                    <span class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">🇧🇩 বিজয়ের মাসে ৫০% ছাড় চলছে</span>
+                    <h2 class="brand-display-font text-3xl font-bold mb-4">আজই আবেদন করে ৫০% ডিসকাউন্ট নিশ্চিত করুন!</h2>
+                    <p class="text-emerald-100/90 mb-8 leading-relaxed">
+                        ডানপাশের ফর্মটি পূরণ করে ডেমোর জন্য আবেদন করুন অথবা নিচের AI অ্যাসিস্ট্যান্ট বক্সে সরাসরি আপনার প্রশ্ন লিখুন—তাৎক্ষণিক AI উত্তর পাবেন এবং আপনার আবেদন সরাসরি আমাদের ইমেইলে পৌঁছে যাবে।
                     </p>
 
                     <div class="space-y-5">
                         <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-indigo-300 text-lg">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-emerald-300 text-lg">
                                 <i class="fa-solid fa-phone"></i>
                             </div>
                             <div>
-                                <p class="text-xs text-indigo-300">সরাসরি কল করুন</p>
-                                <a href="tel:+8801404660817" class="font-semibold text-lg hover:text-indigo-300 transition">+880 1404-660817</a>
+                                <p class="text-xs text-emerald-200">সরাসরি কল করুন</p>
+                                <a href="tel:+8801404660817" class="font-semibold text-lg hover:text-amber-300 transition">+880 1404-660817</a>
                             </div>
                         </div>
 
@@ -582,71 +533,70 @@
                                 <i class="fa-solid fa-envelope"></i>
                             </div>
                             <div>
-                                <p class="text-xs text-indigo-300">অফিসিয়াল ইমেইল (আবেদন ও সাপোর্ট)</p>
+                                <p class="text-xs text-emerald-200">অফিসিয়াল ইমেইল (আবেদন ও সাপোর্ট)</p>
                                 <a href="mailto:sabuj@ds.com" class="font-semibold text-lg hover:text-amber-300 transition">sabuj@ds.com</a>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-emerald-300 text-lg">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-rose-300 text-lg">
                                 <i class="fa-solid fa-globe"></i>
                             </div>
                             <div>
-                                <p class="text-xs text-indigo-300">ওয়েবসাইট</p>
-                                <a href="https://sabuj.is-a.software" class="font-semibold hover:text-emerald-300 transition">sabuj.is-a.software</a>
+                                <p class="text-xs text-emerald-200">ওয়েবসাইট</p>
+                                <a href="https://sabuj.is-a.software" class="font-semibold hover:text-amber-300 transition">sabuj.is-a.software</a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-3">
-                    <button onclick="toggleWebChat(true)" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-3 rounded-xl font-semibold transition cursor-pointer">
+                <div class="mt-10 pt-6 border-t border-white/10">
+                    <button onclick="toggleWebChat(true)" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-3 rounded-xl font-semibold transition cursor-pointer">
                         <i class="fa-solid fa-robot text-lg"></i> AI চ্যাট অ্যাসিস্ট্যান্ট ওপেন করুন
                     </button>
                 </div>
             </div>
 
-            <!-- Main Demo Form (Sends Directly to Email via FormSubmit) -->
+            <!-- Main Demo Form (Sends Directly to Email) -->
             <div class="bg-white p-8 sm:p-12">
-                <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-2">ডেমো বা কোটেশনের জন্য আবেদন ফর্ম</h3>
-                <p class="text-sm text-slate-500 mb-6">ফর্মটি সাবমিট করলে আপনার আবেদন সরাসরি আমাদের ইমেইলে (<span class="font-semibold text-indigo-600">sabuj@ds.com</span>) চলে যাবে।</p>
+                <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-2">৫০% ছাড়ে ডেমো ও বুকিং আবেদন ফর্ম</h3>
+                <p class="text-sm text-slate-500 mb-6">ফর্মটি সাবমিট করলে আপনার আবেদন সরাসরি আমাদের ইমেইলে (<span class="font-semibold text-emerald-700">sabuj@ds.com</span>) চলে যাবে।</p>
                 
                 <form id="mainDemoForm" onsubmit="submitFormToEmail(event, 'mainDemoForm', 'mainFormStatus')" class="space-y-4">
-                    <input type="hidden" name="_subject" value="নতুন সফটওয়্যার ডেমো আবেদন (sabuj.is-a.software)">
+                    <input type="hidden" name="_subject" value="বিজয় অফার (৫০% ছাড়) — নতুন ডেমো আবেদন">
                     <input type="hidden" name="_template" value="table">
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">আপনার নাম *</label>
-                        <input type="text" name="নাম" required placeholder="যেমন: মো: রহিম উদ্দিন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <input type="text" name="নাম" required placeholder="যেমন: মো: রহিম উদ্দিন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
                     </div>
 
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর *</label>
-                        <input type="tel" name="মোবাইল_নম্বর" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+                        <input type="tel" name="মোবাইল_নম্বর" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">আপনার ইমেইল (ঐচ্ছিক)</label>
-                        <input type="email" name="ভিজিটর_ইমেইল" placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">কোন সফটওয়্যারটি প্রয়োজন?</label>
-                        <select name="সফটওয়্যার" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white">
-                            <option value="মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার">মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার</option>
-                            <option value="স্কুল ও শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট সফটওয়্যার">স্কুল ও শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট সফটওয়্যার</option>
-                            <option value="কাস্টম বিজনেস ও ERP সফটওয়্যার">কাস্টম বিজনেস ও ERP সফটওয়্যার</option>
-                            <option value="অন্যান্য সফটওয়্যার">অন্যান্য সফটওয়্যার</option>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">কোন সফটওয়্যারটি প্রয়োজন? (৫০% ছাড় প্রযোজ্য)</label>
+                        <select name="সফটওয়্যার" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none bg-white">
+                            <option value="মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার — ৫০% ছাড়">মুদি দোকান ও সুপারশপ (POS) সফটওয়্যার — ৫০% ছাড়</option>
+                            <option value="স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যার — ৫০% ছাড়">স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যার — ৫০% ছাড়</option>
+                            <option value="কাস্টম বিজনেস ও ERP সফটওয়্যার — ৫০% ছাড়">কাস্টম বিজনেস ও ERP সফটওয়্যার — ৫০% ছাড়</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">প্রতিষ্ঠানের নাম ও বিস্তারিত (ঐচ্ছিক)</label>
-                        <textarea name="বিস্তারিত_তথ্য" rows="3" placeholder="আপনার প্রতিষ্ঠানের নাম বা বিশেষ কোনো চাহিদা থাকলে লিখুন..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"></textarea>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">প্রোমো কোড</label>
+                        <input type="text" name="প্রোমো_কোড" value="BIJOY50 (৫০% ডিসকাউন্ট)" readonly class="w-full px-4 py-2 rounded-lg border border-emerald-200 bg-emerald-50 text-emerald-800 font-bold text-sm">
                     </div>
 
-                    <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-3 rounded-xl font-semibold text-lg transition shadow-md cursor-pointer flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i> ডেমো আবেদন পাঠান (ইমেইলে)
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">প্রতিষ্ঠানের নাম ও বিস্তারিত (ঐচ্ছিক)</label>
+                        <textarea name="বিস্তারিত_তথ্য" rows="2" placeholder="আপনার প্রতিষ্ঠানের নাম বা বিশেষ কোনো চাহিদা থাকলে লিখুন..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-red-600 hover:from-emerald-700 hover:to-red-700 text-white py-3.5 rounded-xl font-bold text-lg transition shadow-md cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> ৫০% ছাড়ে আবেদন পাঠান (ইমেইলে)
                     </button>
 
                     <div id="mainFormStatus" class="hidden p-3.5 rounded-xl text-sm font-semibold text-center"></div>
@@ -672,11 +622,8 @@
 
     <!-- Floating Smart AI Auto-Reply Chat Widget -->
     <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        
-        <!-- AI Chat Window -->
-        <div id="webChatBox" class="hidden mb-4 w-[340px] sm:w-[390px] bg-white rounded-2xl shadow-2xl border border-indigo-200 overflow-hidden transition-all">
-            <!-- Header -->
-            <div class="bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 p-4 text-white flex items-center justify-between">
+        <div id="webChatBox" class="hidden mb-4 w-[340px] sm:w-[390px] bg-white rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden transition-all">
+            <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-red-600 p-4 text-white flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl">
                         <i class="fa-solid fa-robot"></i>
@@ -685,8 +632,8 @@
                         <h4 class="font-bold text-sm leading-tight flex items-center gap-1.5">
                             স্মার্ট AI অ্যাসিস্ট্যান্ট <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded">AI</span>
                         </h4>
-                        <p class="text-[11px] text-indigo-100 flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> তাৎক্ষণিক অটো-উত্তর সক্রিয়
+                        <p class="text-[11px] text-emerald-100 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-amber-300 inline-block"></span> বিজয় অফার ও সাপোর্ট চালু আছে
                         </p>
                     </div>
                 </div>
@@ -695,50 +642,43 @@
                 </button>
             </div>
 
-            <!-- AI Chat Messages Area -->
             <div id="chatMessagesArea" class="p-4 bg-slate-50 h-64 overflow-y-auto space-y-3 text-sm">
                 <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-xs">
-                    আসসালামু আলাইকুম! আমি আপনার <strong>AI অ্যাসিস্ট্যান্ট</strong>। আমাদের মুদি দোকান POS, স্কুল ম্যানেজমেন্ট বা কাস্টম সফটওয়্যার সম্পর্কে যেকোনো প্রশ্ন লিখুন—আমি সাথে সাথে উত্তর দেব!
+                    আসসালামু আলাইকুম ও মহান বিজয় দিবসের শুভেচ্ছা! 🇧🇩 বিজয়ের মাসে আমাদের যেকোনো সফটওয়্যারে চলছে <strong>৫০% ডিসকাউন্ট (কোড: BIJOY50)</strong>। যেকোনো প্রশ্ন লিখুন—আমি সাথে সাথে উত্তর দেব!
                 </div>
                 
-                <!-- Quick AI Question Chips -->
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                    <button type="button" onclick="sendQuickAI('POS সফটওয়্যারের দাম কত?')" class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        POS সফটওয়্যারের দাম কত?
+                    <button type="button" onclick="sendQuickAI('৫০% ডিসকাউন্ট অফারটি কীভাবে পাব?')" class="text-[11px] bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 px-2.5 py-1 rounded-full font-semibold cursor-pointer transition">
+                        ৫০% ডিসকাউন্ট কীভাবে পাব?
                     </button>
-                    <button type="button" onclick="sendQuickAI('মাল্টি-শাখা ও বাকি হিসাব রাখা যায়?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        মাল্টি-শাখা ও বাকি হিসাব?
+                    <button type="button" onclick="sendQuickAI('POS সফটওয়্যারের সুবিধা কী কী?')" class="text-[11px] bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                        POS সফটওয়্যার সুবিধা?
                     </button>
-                    <button type="button" onclick="sendQuickAI('স্কুল সফটওয়্যারের সুবিধা কী কী?')" class="text-[11px] bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        স্কুল সফটওয়্যার সুবিধা?
-                    </button>
-                    <button type="button" onclick="sendQuickAI('ফ্রি ডেমো কীভাবে দেখব?')" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
-                        ফ্রি ডেমো কীভাবে দেখব?
+                    <button type="button" onclick="sendQuickAI('ফ্রি ডেমো কীভাবে দেখব?')" class="text-[11px] bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2.5 py-1 rounded-full font-medium cursor-pointer transition">
+                        ফ্রি ডেমো দেখব কীভাবে?
                     </button>
                 </div>
             </div>
 
-            <!-- AI Chat Input Form -->
             <form id="aiChatForm" onsubmit="handleAIChatSubmit(event)" class="p-3 bg-white border-t border-slate-200">
                 <div class="flex items-center gap-2">
-                    <input type="text" id="aiUserInput" required placeholder="এখানে আপনার প্রশ্ন লিখুন..." class="flex-1 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
-                    <button type="submit" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white w-10 h-10 rounded-xl flex items-center justify-center transition cursor-pointer shrink-0">
+                    <input type="text" id="aiUserInput" required placeholder="এখানে আপনার প্রশ্ন লিখুন..." class="flex-1 px-3.5 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
+                    <button type="submit" class="bg-gradient-to-r from-emerald-600 to-red-600 text-white w-10 h-10 rounded-xl flex items-center justify-center transition cursor-pointer shrink-0">
                         <i class="fa-solid fa-paper-plane"></i>
                     </button>
                 </div>
                 <div class="mt-2 flex justify-between items-center text-[11px] text-slate-500 px-1">
-                    <span>AI অটো-রিপ্লাই চালু আছে</span>
-                    <button type="button" onclick="openDemoModal('চ্যাট থেকে সরাসরি ডেমো ও যোগাযোগ আবেদন')" class="text-indigo-600 hover:underline font-semibold cursor-pointer">
-                        ইমেইলে বার্তা পাঠান →
+                    <span>AI অটো-রিপ্লাই সক্রিয়</span>
+                    <button type="button" onclick="openDemoModal('চ্যাট থেকে ৫০% ছাড়ে ডেমো আবেদন')" class="text-red-600 hover:underline font-bold cursor-pointer">
+                        ইমেইলে আবেদন পাঠান →
                     </button>
                 </div>
             </form>
         </div>
 
-        <!-- Floating Trigger Button -->
-        <button onclick="toggleWebChat()" title="AI অ্যাসিস্ট্যান্টের সাথে কথা বলুন" class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white px-5 py-3.5 rounded-full flex items-center gap-2.5 shadow-xl shadow-indigo-600/30 hover:scale-105 transition cursor-pointer">
+        <button onclick="toggleWebChat()" title="AI অ্যাসিস্ট্যান্টের সাথে কথা বলুন" class="bg-gradient-to-r from-emerald-600 via-teal-600 to-red-600 hover:from-emerald-700 hover:to-red-700 text-white px-5 py-3.5 rounded-full flex items-center gap-2.5 shadow-xl hover:scale-105 transition cursor-pointer">
             <i class="fa-solid fa-robot text-2xl"></i>
-            <span class="font-bold text-sm">AI সাপোর্ট ও মেসেজ</span>
+            <span class="font-bold text-sm">AI সাপোর্ট ও ৫০% অফার</span>
         </button>
     </div>
 
@@ -757,36 +697,37 @@
         </div>
     </div>
 
-    <!-- Demo Request Modal (Sends Directly to Email via FormSubmit) -->
+    <!-- Demo Request Modal (Sends Directly to Email) -->
     <div id="demoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative border-t-4 border-red-600">
             <button onclick="closeDemoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-1">ফ্রি লাইভ ডেমোর জন্য আবেদন</h3>
-            <p id="modalSubtitle" class="text-sm text-indigo-600 font-semibold mb-1">নির্বাচিত সফটওয়্যার</p>
-            <p class="text-xs text-slate-500 mb-5">আবেদনটি সরাসরি ইমেইলে (<span class="font-medium">sabuj@ds.com</span>) পাঠানো হবে।</p>
+            <span class="inline-block bg-red-100 text-red-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full mb-2">🇧🇩 বিজয় অফার: ৫০% ডিসকাউন্ট</span>
+            <h3 class="brand-display-font text-2xl font-bold text-slate-900 mb-1">৫০% ছাড়ে ফ্রি ডেমো আবেদন</h3>
+            <p id="modalSubtitle" class="text-sm text-emerald-700 font-semibold mb-4">নির্বাচিত সফটওয়্যার</p>
             
             <form id="modalDemoForm" onsubmit="submitFormToEmail(event, 'modalDemoForm', 'modalFormStatus')" class="space-y-4">
-                <input type="hidden" name="_subject" value="পপ-আপ ফর্ম থেকে নতুন ডেমো আবেদন">
+                <input type="hidden" name="_subject" value="পপ-আপ ফর্ম থেকে ৫০% বিজয় ছাড়ের আবেদন">
                 <input type="hidden" name="_template" value="table">
                 <input type="hidden" id="modalSoftwareInput" name="নির্বাচিত_সফটওয়্যার" value="">
+                <input type="hidden" name="প্রোমো_কোড" value="BIJOY50 (৫০% ডিসকাউন্ট)">
 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">আপনার নাম *</label>
-                    <input type="text" name="নাম" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <input type="text" name="নাম" required placeholder="আপনার নাম লিখুন" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">মোবাইল নম্বর *</label>
-                    <input type="tel" name="মোবাইল_নম্বর" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <input type="tel" name="মোবাইল_নম্বর" required placeholder="017XXXXXXXX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1">আপনার ইমেইল (ঐচ্ছিক)</label>
-                    <input type="email" name="ভিজিটর_ইমেইল" placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                    <input type="email" name="ভিজিটর_ইমেইল" placeholder="example@gmail.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none">
                 </div>
 
-                <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white py-2.5 rounded-lg font-semibold transition cursor-pointer flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-envelope"></i> ইমেইলে আবেদন পাঠান
+                <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-red-600 hover:from-emerald-700 hover:to-red-700 text-white py-3 rounded-lg font-bold transition cursor-pointer flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-envelope"></i> ৫০% ছাড়ে আবেদন পাঠান
                 </button>
 
                 <div id="modalFormStatus" class="hidden p-3 rounded-xl text-xs font-semibold text-center"></div>
@@ -794,9 +735,42 @@
         </div>
     </div>
 
-    <!-- JavaScript (Including Smart AI Auto-Reply Engine & Email Submission) -->
+    <!-- JavaScript -->
     <script>
         const targetEmailEndpoint = "https://formsubmit.co/ajax/sabuj@ds.com";
+
+        // Load Easy-Update Config from config.js if available
+        window.addEventListener('DOMContentLoaded', () => {
+            if (typeof SITE_CONFIG !== 'undefined') {
+                if (!SITE_CONFIG.showCampaignBanner) {
+                    const banner = document.getElementById('victory-offer');
+                    if (banner) banner.style.display = 'none';
+                } else {
+                    if (document.getElementById('cfgBadge')) document.getElementById('cfgBadge').textContent = SITE_CONFIG.badgeText;
+                    if (document.getElementById('topBadgeText')) document.getElementById('topBadgeText').textContent = SITE_CONFIG.badgeText;
+                    if (document.getElementById('cfgOfferTitle')) document.getElementById('cfgOfferTitle').textContent = SITE_CONFIG.offerTitle;
+                    if (document.getElementById('cfgDiscount')) document.getElementById('cfgDiscount').textContent = SITE_CONFIG.discountHighlight;
+                    if (document.getElementById('cfgSubtitle')) document.getElementById('cfgSubtitle').textContent = SITE_CONFIG.offerSubtitle;
+                    if (document.getElementById('cfgBtnText')) document.getElementById('cfgBtnText').textContent = SITE_CONFIG.buttonText;
+                    if (document.getElementById('cfgPromoCode')) document.getElementById('cfgPromoCode').textContent = SITE_CONFIG.promoCode;
+                    if (document.getElementById('cfgValidUntil')) document.getElementById('cfgValidUntil').textContent = SITE_CONFIG.validUntil;
+                }
+            }
+            // Trigger subtle Red & Green Victory Confetti on page load
+            setTimeout(fireVictoryConfetti, 700);
+        });
+
+        // Red & Green Victory Confetti Function
+        function fireVictoryConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 75,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#059669', '#dc2626', '#fbbf24', '#ffffff']
+                });
+            }
+        }
 
         // Mobile menu toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -841,63 +815,50 @@
 
         function appendUserMessage(text) {
             const div = document.createElement('div');
-            div.className = "bg-indigo-600 text-white rounded-2xl rounded-tr-none p-3 ml-8 shadow-xs";
+            div.className = "bg-emerald-700 text-white rounded-2xl rounded-tr-none p-3 ml-8 shadow-xs";
             div.textContent = text;
             chatMessagesArea.appendChild(div);
             chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
         }
 
-        // Intelligent Bangla + English AI Auto-Reply Engine
+        // Smart AI Auto-Reply Engine
         function generateAIReply(userText) {
             const q = userText.toLowerCase();
 
-            if (q.includes('দাম') || q.includes('মূল্য') || q.includes('খরচ') || q.includes('প্যাকেজ') || q.includes('price') || q.includes('cost') || q.includes('টাকা')) {
-                return `আমাদের সফটওয়্যারগুলো <strong>মাসিক এবং এককালীন (লাইফটাইম)</strong>—উভয় প্যাকেজেই পাওয়া যায়। দোকানের শাখা ও প্রয়োজনীয় ফিচার অনুযায়ী সাশ্রয়ী প্যাকেজ নির্ধারণ করা হয়। সঠিক কোটেশন জানতে <button onclick="openDemoModal('প্যাকেজ ও মূল্য জানার আবেদন')" class="underline font-bold text-indigo-700 cursor-pointer">এখানে ক্লিক করে ডেমো ফর্মটি পূরণ করুন</button>—আমাদের টিম দ্রুত আপনার সাথে যোগাযোগ করবে।`;
+            if (q.includes('৫০') || q.includes('50') || q.includes('অফার') || q.includes('ছাড়') || q.includes('ডিসকাউন্ট') || q.includes('বিজয়') || q.includes('দাম') || q.includes('মূল্য') || q.includes('price')) {
+                return `🇧🇩 মহান বিজয় দিবস উপলক্ষে ৩১ ডিসেম্বর ২০২৬ পর্যন্ত যেকোনো সফটওয়্যারে চলছে <strong>৫০% বিশাল ডিসকাউন্ট!</strong><br>অফারটি পেতে <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট অফার (BIJOY50)')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে ফর্মটি পূরণ করুন</button> (প্রোমো কোড: <strong>BIJOY50</strong>)—আমাদের টিম দ্রুত আপনার সাথে যোগাযোগ করবে।`;
             }
 
-            if (q.includes('মুদি') || q.includes('দোকান') || q.includes('pos') || q.includes('বাকি') || q.includes('শাখা') || q.includes('স্টক') || q.includes('সুপারশপ')) {
-                return `আমাদের <strong>মুদি দোকান ও সুপারশপ POS সফটওয়্যারে</strong> থাকছে:<br>• একাধিক শাখার (শাখা ১, শাখা ২) আলাদা ও একত্রিত হিসাব<br>• কাস্টমার বাকি খাতা, ক্যাশ বক্স ও সাপ্লায়ার হিসাব<br>• মালিক, ম্যানেজার ও সেলসম্যান আলাদা লগইন<br>• দিন-মাস-বছরের নিট লাভ-ক্ষতি ও পুঁজির রিপোর্ট এবং বাংলা/ইংরেজি ভাষা সুবিধা।`;
+            if (q.includes('মুদি') || q.includes('দোকান') || q.includes('pos') || q.includes('বাকি') || q.includes('শাখা') || q.includes('স্টক')) {
+                return `আমাদের <strong>মুদি দোকান ও সুপারশপ POS সফটওয়্যারে</strong> থাকছে:<br>• একাধিক শাখার (শাখা ১, শাখা ২) আলাদা ও একত্রিত হিসাব<br>• কাস্টমার বাকি খাতা, ক্যাশ বক্স ও সাপ্লায়ার হিসাব<br>• মালিক, ম্যানেজার ও সেলসম্যান আলাদা লগইন এবং বাংলা/ইংরেজি ভাষা সুবিধা।`;
             }
 
-            if (q.includes('স্কুল') || q.includes('কলেজ') || q.includes('মাদ্রাসা') || q.includes('school') || q.includes('শিক্ষা') || q.includes('বেতন') || q.includes('রেজাল্ট')) {
+            if (q.includes('স্কুল') || q.includes('কলেজ') || q.includes('মাদ্রাসা') || q.includes('school') || q.includes('শিক্ষা')) {
                 return `আমাদের <strong>স্কুল ও কলেজ ম্যানেজমেন্ট সফটওয়্যারে</strong> শিক্ষার্থীদের ভর্তি, মাসিক বেতন ও রসিদ, ডিজিটাল হাজিরা (অভিভাবকদের SMS অ্যালার্টসহ) এবং অটোমেটিক মার্কশিট ও রেজাল্ট তৈরির সম্পূর্ণ সুবিধা রয়েছে।`;
             }
 
-            if (q.includes('কাস্টম') || q.includes('erp') || q.includes('গার্মেন্টস') || q.includes('ফ্যাক্টরি') || q.includes('custom')) {
-                return `আমরা গার্মেন্টস, ফ্যাক্টরি, ডিস্ট্রিবিউশন হাউস ও কর্পোরেট অফিসের চাহিদা অনুযায়ী <strong>সম্পূর্ণ কাস্টম সফটওয়্যার ও ERP</strong> তৈরি করে দিই। আপনার প্রতিষ্ঠানের প্রয়োজনীয় মডিউলগুলো জানিয়ে ডেমো ফর্ম সাবমিট করলে আমরা বিস্তারিত পরিকল্পনা দেব।`;
+            if (q.includes('ডেমো') || q.includes('demo') || q.includes('দেখব')) {
+                return `আপনি একদম ফ্রিতে লাইভ ডেমো দেখতে পারবেন এবং বুকিং দিলে <strong>৫০% ছাড়</strong> পাবেন! <button onclick="openDemoModal('AI চ্যাট থেকে ফ্রি ডেমো ও ৫০% ছাড় আবেদন')" class="underline font-bold text-emerald-700 cursor-pointer">এই লিংকে ক্লিক করে</button> আপনার নাম ও মোবাইল নম্বর দিন—আবেদনটি সরাসরি আমাদের ইমেইলে চলে যাবে।`;
             }
 
-            if (q.includes('ডেমো') || q.includes('demo') || q.includes('দেখব') || q.includes('ট্রায়াল') || q.includes('trial')) {
-                return `আপনি একদম ফ্রিতে আমাদের সফটওয়্যারের লাইভ ডেমো দেখতে পারবেন! <button onclick="openDemoModal('AI চ্যাট থেকে ফ্রি ডেমো আবেদন')" class="underline font-bold text-emerald-700 cursor-pointer">এই লিংকে ক্লিক করে</button> শুধু আপনার নাম ও মোবাইল নম্বর দিন—আবেদনটি সরাসরি আমাদের ইমেইলে চলে যাবে এবং আমরা ডেমো অ্যাক্সেস পাঠিয়ে দেব।`;
-            }
-
-            if (q.includes('যোগাযোগ') || q.includes('নম্বর') || q.includes('ফোন') || q.includes('ইমেইল') || q.includes('contact') || q.includes('call') || q.includes('ঠিকানা')) {
-                return `আমাদের সাথে সরাসরি যোগাযোগ করতে পারেন:<br>📞 ফোন: <strong>+880 1404-660817</strong><br>✉️ ইমেইল: <strong>sabuj@ds.com</strong><br>অথবা <button onclick="openDemoModal('সরাসরি যোগাযোগ অনুরোধ')" class="underline font-bold text-indigo-700 cursor-pointer">ফর্ম পূরণ করে বার্তা পাঠান</button>।`;
-            }
-
-            if (q.includes('হ্যালো') || q.includes('হাই') || q.includes('সালাম') || q.includes('hi') || q.includes('hello') || q.includes('assalamu')) {
-                return `ওয়ালাইকুমুস সালাম! আপনাকে <strong>সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায়</strong> ওয়েবসাইটে স্বাগতম। আপনি কি <strong>মুদি দোকান POS</strong>, <strong>স্কুল সফটওয়্যার</strong> নাকি <strong>কাস্টম সফটওয়্যার</strong> সম্পর্কে জানতে চাচ্ছেন?`;
-            }
-
-            return `ধন্যবাদ আপনার প্রশ্নের জন্য! এ বিষয়ে বিস্তারিত তথ্য ও ফ্রি ডেমো পেতে <button onclick="openDemoModal('ভিজিটর জিজ্ঞাসা ও ডেমো আবেদন')" class="underline font-bold text-indigo-700 cursor-pointer">এখানে ক্লিক করে আবেদন ফর্মটি পূরণ করুন</button> (যা সরাসরি আমাদের ইমেইলে পৌঁছাবে) অথবা কল করুন <strong>+880 1404-660817</strong> নম্বরে।`;
+            return `ধন্যবাদ আপনার প্রশ্নের জন্য! বিজয়ের মাসে আমাদের সব সফটওয়্যারে <strong>৫০% ডিসকাউন্ট</strong> চলছে। বিস্তারিত জানতে <button onclick="openDemoModal('ভিজিটর জিজ্ঞাসা ও ৫০% ছাড় আবেদন')" class="underline font-bold text-red-600 cursor-pointer">এখানে ক্লিক করে আবেদন ফর্মটি পূরণ করুন</button> অথবা কল করুন <strong>+880 1404-660817</strong> নম্বরে।`;
         }
 
         function triggerAIResponse(userText) {
-            // Show typing indicator
             const typingDiv = document.createElement('div');
             typingDiv.className = "bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 mr-8 text-slate-500 text-xs flex items-center gap-2";
-            typingDiv.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-indigo-600"></i> AI উত্তর তৈরি করছে...';
+            typingDiv.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-emerald-600"></i> AI উত্তর তৈরি করছে...';
             chatMessagesArea.appendChild(typingDiv);
             chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
 
             setTimeout(() => {
                 typingDiv.remove();
                 const replyDiv = document.createElement('div');
-                replyDiv.className = "bg-white border border-indigo-100 rounded-2xl rounded-tl-none p-3 mr-6 text-slate-700 shadow-xs leading-relaxed";
-                replyDiv.innerHTML = `<div class="text-[10px] font-bold text-indigo-600 mb-1 flex items-center gap-1"><i class="fa-solid fa-robot"></i> AI অ্যাসিস্ট্যান্ট</div>` + generateAIReply(userText);
+                replyDiv.className = "bg-white border border-emerald-100 rounded-2xl rounded-tl-none p-3 mr-6 text-slate-700 shadow-xs leading-relaxed";
+                replyDiv.innerHTML = `<div class="text-[10px] font-bold text-emerald-700 mb-1 flex items-center gap-1"><i class="fa-solid fa-robot"></i> AI অ্যাসিস্ট্যান্ট</div>` + generateAIReply(userText);
                 chatMessagesArea.appendChild(replyDiv);
                 chatMessagesArea.scrollTop = chatMessagesArea.scrollHeight;
-            }, 650);
+            }, 600);
         }
 
         // Send Demo Forms Directly to Email
@@ -923,8 +884,9 @@
                 statusBox.classList.remove('hidden');
                 if (response.ok) {
                     statusBox.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-emerald-50 border border-emerald-200 text-emerald-800";
-                    statusBox.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> আপনার আবেদনটি সফলভাবে আমাদের ইমেইলে পাঠানো হয়েছে! শীঘ্রই আমরা আপনার সাথে যোগাযোগ করব।';
+                    statusBox.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> অভিনন্দন! ৫০% ডিসকাউন্টসহ আপনার ডেমো আবেদনটি আমাদের ইমেইলে পাঠানো হয়েছে।';
                     form.reset();
+                    fireVictoryConfetti();
                 } else {
                     statusBox.className = "p-3.5 rounded-xl text-sm font-semibold text-center bg-rose-50 border border-rose-200 text-rose-800";
                     statusBox.textContent = "দুঃখিত, আবেদনটি পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।";
