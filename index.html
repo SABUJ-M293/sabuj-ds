@@ -72,47 +72,64 @@
         </span>
     </div>
 
-    <!-- Light Colorful Header / Navbar -->
+    <!-- Light Colorful Header / Navbar with Left Live Date & Time Widget -->
     <header class="sticky top-0 z-40 bg-gradient-to-r from-emerald-50/95 via-white/95 to-rose-50/95 backdrop-blur-md border-b border-emerald-200/80 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center py-3.5">
+        <div class="w-full px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3 gap-3">
                 
-                <!-- Left Highlighted Slogan -->
-                <a href="https://sabuj.is-a.software" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 bg-gradient-to-br from-emerald-600 via-teal-600 to-red-600 rounded-xl flex items-center justify-center text-white text-xl font-bold shadow-md shrink-0 group-hover:scale-105 transition">
-                        <i class="fa-solid fa-laptop-code"></i>
+                <!-- Left Side: Live Date & Time Box (Placed in your marked spot) + Brand Title -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    
+                    <!-- Live Date & Clock Widget -->
+                    <div class="bg-gradient-to-r from-emerald-800 via-teal-800 to-red-700 text-white px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl shadow-md border border-emerald-400/40 shrink-0">
+                        <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-emerald-100 leading-tight">
+                            <i class="fa-regular fa-calendar-days text-amber-300"></i>
+                            <span id="liveDateDisplay">লোড হচ্ছে...</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-amber-300 tracking-wide mt-0.5 leading-tight">
+                            <i class="fa-regular fa-clock text-white text-[11px]"></i>
+                            <span id="liveTimeDisplay">--:--:--</span>
+                        </div>
                     </div>
-                    <div>
-                        <span class="brand-display-font text-xl sm:text-2xl lg:text-[26px] font-extrabold bg-gradient-to-r from-emerald-800 via-red-600 to-indigo-700 bg-clip-text text-transparent leading-tight block">
-                            সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায়
-                        </span>
-                    </div>
-                </a>
+
+                    <!-- Brand Logo & Slogan -->
+                    <a href="https://sabuj.is-a.software" class="flex items-center gap-2.5 group">
+                        <div class="hidden sm:flex w-10 h-10 bg-gradient-to-br from-emerald-600 via-teal-600 to-red-600 rounded-xl items-center justify-center text-white text-lg font-bold shadow-md shrink-0 group-hover:scale-105 transition">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <span class="brand-display-font text-base sm:text-xl xl:text-2xl font-extrabold bg-gradient-to-r from-emerald-800 via-red-600 to-indigo-700 bg-clip-text text-transparent leading-tight block">
+                                সফটওয়্যার ডেভেলপ এখন নিজের ইচ্ছায়
+                            </span>
+                        </div>
+                    </a>
+
+                </div>
 
                 <!-- Desktop Menu -->
-                <nav class="hidden lg:flex items-center gap-6 font-semibold text-slate-700">
-                    <a href="#victory-posters" class="text-red-600 font-bold hover:text-emerald-700 transition">🇧🇩 বিজয় অফার ও প্যাকেজ</a>
+                <nav class="hidden xl:flex items-center gap-5 font-semibold text-slate-700 text-sm">
+                    <a href="#victory-posters" class="text-red-600 font-bold hover:text-emerald-700 transition">🇧🇩 বিজয় অফার</a>
                     <a href="#showcase" class="hover:text-emerald-700 transition">লাইভ প্রিভিউ</a>
                     <a href="#products" class="hover:text-purple-700 transition">সফটওয়্যারসমূহ</a>
                     <a href="#contact" class="hover:text-indigo-700 transition">যোগাযোগ</a>
                 </nav>
 
                 <!-- CTA Button -->
-                <div class="hidden md:flex items-center gap-3">
-                    <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট আবেদন')" class="bg-gradient-to-r from-emerald-600 to-red-600 hover:from-emerald-700 hover:to-red-700 text-white px-5 py-2.5 rounded-xl font-bold transition shadow-md cursor-pointer flex items-center gap-2">
+                <div class="hidden md:flex items-center gap-2 shrink-0">
+                    <button onclick="openDemoModal('বিজয়ের মাসে ৫০% ডিসকাউন্ট আবেদন')" class="bg-gradient-to-r from-emerald-600 to-red-600 hover:from-emerald-700 hover:to-red-700 text-white px-4 py-2 rounded-xl font-bold text-sm transition shadow-md cursor-pointer flex items-center gap-1.5">
                         <i class="fa-solid fa-gift"></i> ৫০% ছাড়ে ডেমো নিন
                     </button>
                 </div>
 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" class="lg:hidden text-emerald-900 text-2xl focus:outline-none">
+                <button id="mobile-menu-btn" class="xl:hidden text-emerald-900 text-2xl focus:outline-none shrink-0">
                     <i class="fa-solid fa-bars"></i>
                 </button>
             </div>
         </div>
 
         <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 border-b border-emerald-100 px-4 pt-2 pb-5 space-y-3">
+        <div id="mobile-menu" class="hidden xl:hidden bg-white/95 border-b border-emerald-100 px-4 pt-2 pb-5 space-y-3">
             <a href="#victory-posters" class="block py-2 text-red-600 font-bold">🇧🇩 বিজয় অফার ও প্যাকেজ</a>
             <a href="#showcase" class="block py-2 text-slate-700 font-semibold hover:text-emerald-600">লাইভ প্রিভিউ</a>
             <a href="#products" class="block py-2 text-slate-700 font-semibold hover:text-indigo-600">সফটওয়্যারসমূহ</a>
@@ -474,7 +491,6 @@
                     </div>
                 </div>
 
-                <!-- Clean Message Icon + WhatsApp Buttons (No "AI" Text) -->
                 <div class="mt-10 pt-6 border-t border-white/10 flex flex-wrap gap-3">
                     <button onclick="toggleWebChat(true)" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-xl font-semibold transition cursor-pointer">
                         <i class="fa-solid fa-comment-dots text-lg"></i> মেসেজ পাঠান
@@ -534,7 +550,7 @@
         </div>
     </section>
 
-    <!-- Footer (Completely Unobstructed Phone & Email) -->
+    <!-- Footer -->
     <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="text-center sm:text-left">
@@ -548,24 +564,24 @@
         </div>
     </footer>
 
-    <!-- Floating Side Dock: Middle-Right Position (Never covers Footer Phone/Email) -->
+    <!-- Floating Side Dock: Middle-Right Position -->
     <div class="fixed top-1/2 -translate-y-1/2 right-3 sm:right-5 z-50 flex flex-col items-end gap-3">
         
-        <!-- Message Icon Only (No "AI" text, Automated Smart Reply Inside) -->
-        <button onclick="toggleWebChat()" title="সরাসরি মেসেজ করুন" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-600 hover:scale-110 text-white flex items-center justify-center shadow-xl border-2 border-white/80 transition cursor-pointer relative">
+        <!-- Message Icon Only (Automated Reply Inside) -->
+        <button onclick="toggleWebChat()" title="সরাসরি মেসেজ করুন" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-600 hover:scale-110 text-white flex items-center justify-center shadow-xl border-2 border-white/80 transition cursor-pointer relative">
             <i class="fa-solid fa-comment-dots text-2xl"></i>
             <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-400 border-2 border-white rounded-full"></span>
         </button>
 
         <!-- WhatsApp Direct Icon -->
-        <a href="https://wa.me/8801404660817" target="_blank" title="WhatsApp-এ কথা বলুন" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 hover:scale-110 text-white flex items-center justify-center shadow-xl border-2 border-white/80 transition">
+        <a href="https://wa.me/8801404660817" target="_blank" title="WhatsApp-এ কথা বলুন" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 hover:scale-110 text-white flex items-center justify-center shadow-xl border-2 border-white/80 transition">
             <i class="fa-brands fa-whatsapp text-3xl"></i>
         </a>
 
     </div>
 
-    <!-- Automated Web Messaging Popup Box (No "AI" label anywhere) -->
-    <div id="webChatBox" class="hidden fixed top-1/2 -translate-y-1/2 right-20 sm:right-24 z-50 w-[310px] sm:w-[370px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transition-all">
+    <!-- Automated Web Messaging Popup Box -->
+    <div id="webChatBox" class="hidden fixed top-1/2 -translate-y-1/2 right-16 sm:right-24 z-50 w-[310px] sm:w-[370px] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transition-all">
         <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-indigo-700 p-4 text-white flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-lg">
@@ -675,6 +691,38 @@
     <!-- JavaScript -->
     <script>
         const targetEmailEndpoint = "https://formsubmit.co/ajax/sabuj@ds.com";
+
+        // Live Bangla Date & Digital Clock Updater
+        function updateLiveBanglaClock() {
+            const now = new Date();
+            const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            const toBanglaNumber = (numStr) => numStr.toString().replace(/\d/g, d => banglaDigits[d]);
+
+            const days = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+            const dayName = days[now.getDay()];
+            const dateNum = toBanglaNumber(now.getDate());
+            const monthName = months[now.getMonth()];
+            const yearNum = toBanglaNumber(now.getFullYear());
+
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const period = hours >= 12 ? (hours >= 16 && hours < 19 ? 'বিকাল' : (hours >= 19 ? 'রাত' : 'দুপুর')) : (hours >= 5 ? 'সকাল' : 'রাত');
+            
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            const formattedTime = `${period} ${toBanglaNumber(String(hours).padStart(2, '0'))}:${toBanglaNumber(minutes)}:${toBanglaNumber(seconds)}`;
+
+            const dateEl = document.getElementById('liveDateDisplay');
+            const timeEl = document.getElementById('liveTimeDisplay');
+            if (dateEl) dateEl.textContent = `${dayName}, ${dateNum} ${monthName} ${yearNum}`;
+            if (timeEl) timeEl.textContent = formattedTime;
+        }
+
+        setInterval(updateLiveBanglaClock, 1000);
+        updateLiveBanglaClock();
 
         window.addEventListener('DOMContentLoaded', () => {
             if (typeof SITE_CONFIG !== 'undefined' && document.getElementById('cfgBadge')) {
